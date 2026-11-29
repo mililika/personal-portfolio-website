@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mykhailo Kazymyr — Portfolio</title>
+<meta name="description" content="Mykhailo Kazymyr — Full Stack Developer in Munich. Java/Spring Boot, Node.js/TypeScript, SQL and React.">
+<!--
+  Design template. Content comes from data.js; edit that file, not this one.
+  Fonts: Inter, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1), self-hosted in assets/fonts.
+-->
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/inter-latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/inter-latin-ext.woff2") format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500 700; font-display: swap; src: url("assets/fonts/space-grotesk-latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500 700; font-display: swap; src: url("assets/fonts/space-grotesk-latin-ext.woff2") format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url("assets/fonts/jetbrains-mono-latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF}
+html{scroll-behavior:smooth}
+a{color:inherit}a:hover{opacity:.8}
+.ph{background:repeating-linear-gradient(135deg,#F3F3F1 0 10px,#ECECE9 10px 20px)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.yeargrid{background-image:linear-gradient(to right,#DCDCD7 1px,transparent 1px),linear-gradient(to right,#F0F0ED 1px,transparent 1px);background-size:var(--yw,25%) 100%,var(--qw,6.25%) 100%}
+.float{animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
+.lane:hover .bar{height:5px}
+.prow:hover{background:#F6F6F4}
+.job{transition:opacity 600ms ease, transform 600ms ease, box-shadow 600ms ease}
+.job.dim{opacity:.38;transform:scale(0.97);box-shadow:0 0 0 rgba(18,18,18,0)}
+.job.on{opacity:1;transform:none;box-shadow:0 32px 64px -40px rgba(18,18,18,0.45)}
+.tab{transition:color 400ms ease, border-color 400ms ease}
+.kind{text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="page" style="width: 100%; background: #FFFFFF; color: #121212; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #ECECE9">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<a href="#about" data-text="person.name" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: -0.01em"></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5E5A">
+<a href="#about" style="text-decoration: none; padding: 6px 0">About</a>
+<a href="#work" style="text-decoration: none; padding: 6px 0">Work</a>
+<a href="#ai" style="text-decoration: none; padding: 6px 0">AI</a>
+<a href="#education" style="text-decoration: none; padding: 6px 0">Education</a>
+<a href="#projects" style="text-decoration: none; padding: 6px 0">Projects</a>
+<a href="#events" style="text-decoration: none; padding: 6px 0">Events</a>
+<a href="#contact" class="accent" style="text-decoration: none; padding: 6px 0">Contact</a>
+</div>
+</nav>
+</header>
+
+<!-- ABOUT -->
+<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end"></section>
+
+<!-- WORK OVERVIEW -->
+<section id="work" style="border-top: 1px solid #ECECE9; background: #FAFAF8"></section>
+
+<!-- WORK DETAILS -->
+<section id="work-details" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 88px"></section>
+
+<!-- AI -->
+<section id="ai" style="background: #FAFAF8; border-top: 1px solid #ECECE9; border-bottom: 1px solid #ECECE9"></section>
+
+<!-- EDUCATION -->
+<section id="education" style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 64px"></section>
+
+<!-- SIDE PROJECTS -->
+<section id="projects" style="border-top: 1px solid #ECECE9"></section>
+
+<!-- EVENTS -->
+<section id="events" style="background: #FAFAF8; border-top: 1px solid #ECECE9"></section>
+
+<!-- CONTACT -->
+<footer id="contact" style="border-top: 1px solid #121212"></footer>
+
+</div>
+
+<noscript><p style="max-width: 1200px; margin: 40px auto; padding: 0 40px; font-family: Inter, sans-serif">This page needs JavaScript to show its content.</p></noscript>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.PORTFOLIO;
+  var ACC = D.site.accent || "#2445D6";
+  var MONO = "font-family: 'JetBrains Mono', monospace";
+  var SG = "font-family: 'Space Grotesk', sans-serif";
+  var MUTED = "#5E5E5A";
+
+  /* ---------- helpers ---------- */
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function isYM(s) { return typeof s === "string" && /^\d{4}-\d{2}$/.test(s); }
+  function idx(s) { var p = s.split("-"); return +p[0] * 12 + (+p[1] - 1); }
+  function mon(s) { return MONTHS[+s.split("-")[1] - 1]; }
+  function yr(s) { return s.split("-")[0]; }
+  function fmt(s) { return s ? (isYM(s) ? mon(s) + " " + yr(s) : s) : "Present"; }
+  // "Apr 2023 — Present" / "Jun 2024 — Oct 2024"
+  function range(a, b) { return fmt(a) + " — " + fmt(b); }
+  // "Jun — Oct 2024" when both in one year
+  function rangeShort(a, b) { return b && yr(a) === yr(b) ? mon(a) + " — " + fmt(b) : range(a, b); }
+  // "May–Sep 2023" / "Apr 2025–Mar 2026"
+  function rangeTight(a, b) { return b && yr(a) === yr(b) ? mon(a) + "–" + fmt(b) : fmt(a) + "–" + fmt(b); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var GLYPHS = {
+    database: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+    api: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    cubes: '<path d="M12 3l4 2.3v4.6L12 12 8 9.900V5.300zM6 12.500l4 2.300v4.600L6 21.700 2 19.400v-4.600zM18 12.500l4 2.300v4.600l-4 2.300-4-2.300v-4.600z" transform="scale(.9) translate(1.300 .5)"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/>',
+    puzzle: '<path d="M10 4h4v2.500a1.500 1.500 0 103 0V4h3v5h-2.500a1.500 1.500 0 100 3H20v8h-5v-2.500a1.500 1.500 0 10-3 0V20H4v-5h2.500a1.500 1.500 0 100-3H4V4z" transform="scale(.9) translate(1.300 1)"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',
+    blocks: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>'
+  };
+  // coloured technology logo (Simple Icons file painted in its brand colour, or a drawn glyph)
+  function techIcon(name, size) {
+    var t = (D.tech && D.tech[name]) || {};
+    var c = t.color || "#8A8A85";
+    if (t.icon) return '<span aria-hidden="true" style="width: ' + size + 'px; height: ' + size + 'px; flex: none; display: inline-block; background: ' + c + '; -webkit-mask: url(assets/icons/' + esc(t.icon) + '.svg) center / contain no-repeat; mask: url(assets/icons/' + esc(t.icon) + '.svg) center / contain no-repeat"></span>';
+    if (t.glyph && GLYPHS[t.glyph]) return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none">' + GLYPHS[t.glyph] + "</svg>";
+    return '<span aria-hidden="true" style="width: ' + size * 0.45 + 'px; height: ' + size * 0.45 + 'px; margin: ' + size * 0.27 + 'px; flex: none; border-radius: 50%; background: ' + c + '"></span>';
+  }
+  function techChip(name) {
+    return '<span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid #DCDCD7; border-radius: 3px; padding: 5px 11px 5px 8px; font-size: 13px; background: #FFFFFF">' + techIcon(name, 18) + esc(name) + "</span>";
+  }
+  // organisation logo on a white tile
+  function logoTile(src, alt, h) {
+    h = h || 56;
+    return '<div style="display: flex; align-items: center; justify-content: flex-start; min-height: ' + (h + 16) + 'px; padding: 0 2px; margin-bottom: 18px"><img src="' + esc(src) + '" alt="' + esc(alt) + '" style="height: ' + h + 'px; max-width: 100%; width: auto; object-fit: contain; display: block"></div>';
+  }
+  var now = new Date();
+  var NOW = now.getFullYear() * 12 + now.getMonth() + (now.getDate() - 1) / new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+
+  var ICON_IMG = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A8A85" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 17l-5-5-9 8"></path></svg>';
+  var ICON_DOC = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5E5A" stroke-width="1.5" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"></path><path d="M15 2v5h5"></path><path d="M9 13h8M9 17h6"></path></svg>';
+  var ICON_DOC_SM = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E5E5A" stroke-width="1.5" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"></path><path d="M15 2v5h5"></path></svg>';
+
+  function kicker(text, extra) {
+    return '<div style="' + MONO + '; font-size: 13px; color: ' + MUTED + '; letter-spacing: 0.04em; ' + (extra || "margin-bottom: 16px") + '">' + esc(text) + "</div>";
+  }
+  function h2(text, margin) {
+    return '<h2 style="margin: ' + (margin || "0") + "; " + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em; line-height: 1.1">' + esc(text) + "</h2>";
+  }
+  // framed image slot (placeholder until a path is set)
+  function plate(image, placeholder, ratio, alt, pos) {
+    return '<div class="ph" style="aspect-ratio: ' + ratio + '; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">' +
+      (image ? '<img src="' + esc(image) + '" alt="' + esc(alt || placeholder) + '" loading="lazy"' + (pos ? ' style="object-position: ' + esc(pos) + '"' : "") + '>'
+             : ICON_IMG + '<span style="' + MONO + '; font-size: 12px; color: ' + MUTED + '">' + esc(placeholder) + "</span>") +
+      "</div>";
+  }
+  function smallPhoto(image, label, extra) {
+    return '<div class="ph" style="' + (extra || "") + 'aspect-ratio: 4 / 3; border: 1px solid #DCDCD7; display: flex; align-items: center; justify-content: center">' +
+      (image ? '<img src="' + esc(image) + '" alt="' + esc(label) + '" loading="lazy">'
+             : '<span style="' + MONO + '; font-size: 11px; color: ' + MUTED + '">' + esc(label) + "</span>") + "</div>";
+  }
+  function link(url, label, style) {
+    return url ? '<a href="' + esc(url) + '"' + (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "") + ' style="' + style + '">' + label + "</a>" : label;
+  }
+  function fileBox(f, inner, box) {
+    box += "; border: 1px " + (f.url ? "solid #DCDCD7" : "dashed #CFCFCA");
+    return f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener" style="' + box + '">' + inner + "</a>" : '<div style="' + box + '">' + inner + "</div>";
+  }
+
+  /* ---------- ABOUT ---------- */
+  function renderAbout() {
+    var p = D.person;
+    document.getElementById("about").innerHTML =
+      '<div style="flex: 999 1 560px; min-width: 0">' +
+      kicker("ROOM 01 — ABOUT", "margin-bottom: 28px") +
+      '<h1 style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(44px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.03em">' + p.headline.map(esc).join("<br>") + "</h1>" +
+      '<p style="margin: 32px 0 0; max-width: 620px; font-size: 19px; color: #3A3A37">' + esc(p.intro) + "</p>" +
+      '<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px 28px; ' + MONO + '; font-size: 13px; color: ' + MUTED + '">' +
+      "<span>" + esc(p.location) + "</span><span>" + esc(p.languages) + "</span>" +
+      (p.status ? '<span style="color: ' + ACC + '">' + esc(p.status) + "</span>" : "") +
+      "</div></div>" +
+      '<figure style="flex: 1 1 280px; max-width: 340px; margin: 0">' +
+      '<div style="border: 1px solid #DCDCD7; padding: 16px; background: #FFFFFF; box-shadow: 0 24px 48px -28px rgba(18,18,18,0.35)">' +
+      plate(p.portrait, p.portraitPlaceholder, "4 / 5", "Portrait of " + p.name, p.portraitPosition) + "</div>" +
+      '<figcaption style="margin-top: 12px; ' + MONO + '; font-size: 12px; color: ' + MUTED + '">' + esc(p.portraitCaption) + "</figcaption></figure>";
+  }
+
+  /* ---------- WORK OVERVIEW (chronology) ---------- */
+  function renderChronology() {
+    var dated = D.work.map(function (w) { return w.start; })
+      .concat(D.education.filter(function (e) { return isYM(e.start); }).map(function (e) { return e.start; }));
+    var firstYear = Math.min.apply(null, dated.map(function (s) { return +yr(s); }));
+    var lastYear = now.getFullYear();
+    var years = lastYear - firstYear + 1;
+    var START = firstYear * 12, SPAN = years * 12;
+    function pct(i) { return ((i - START) / SPAN) * 100; }
+    var gridVars = "--yw: " + (100 / years) + "%; --qw: " + (100 / (years * 4)) + "%";
+    var LABEL = 'style="width: 140px; flex: none; padding-top: 22px; ' + MONO + '; font-size: 12px; color: ' + MUTED + '"';
+    var LANE_A = "position: absolute; top: 12px; height: 62px; text-decoration: none; color: #121212; display: block";
+    var TITLE = "padding-left: 4px; " + SG + "; font-weight: 600; white-space: nowrap";
+    var SUB = "padding-left: 4px; " + MONO + "; font-size: 12px; color: " + MUTED + "; white-space: nowrap";
+    var DOT = "position: absolute; left: -6px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: ";
+
+    function bar(w, main) {
+      var left = pct(idx(w.start));
+      var pos = w.end
+        ? "left: " + left.toFixed(3) + "%; width: " + (pct(idx(w.end) + 1) - left).toFixed(3) + "%"
+        : "left: " + left.toFixed(3) + "%; right: 0";
+      var color = w.end ? "#121212" : ACC;
+      var sub = main
+        ? fmt(w.start) + " → " + fmt(w.end) + " · " + w.type
+        : (w.timeline.note ? w.timeline.note + " · " : "") + rangeTight(w.start, w.end);
+      return '<a href="#job-' + esc(w.id) + '" class="lane" style="' + LANE_A + "; " + pos + '">' +
+        '<div style="' + TITLE + "; font-size: " + (main ? 16 : 15) + 'px">' + esc(w.timeline.title) + "</div>" +
+        '<div style="' + SUB + '">' + esc(sub) + "</div>" +
+        '<div class="bar" style="position: absolute; left: 0; right: ' + (w.end ? 0 : 10) + "px; bottom: 6px; height: 3px; background: " + color + '"></div>' +
+        '<div style="' + DOT + color + '"></div>' +
+        (w.end ? "" : '<svg style="position: absolute; right: 0; bottom: 1px" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="' + ACC + '"></path></svg>') +
+        "</a>";
+    }
+    function lane(label, inner, border) {
+      return '<div style="display: flex' + (border ? "; " + border : "") + '">' +
+        "<div " + LABEL + ">" + esc(label) + "</div>" +
+        '<div class="yeargrid" style="flex: 1; position: relative; height: 84px; ' + gridVars + '">' + inner + "</div></div>";
+    }
+
+    var main = D.work.filter(function (w) { return w.row === "main"; });
+    var side = D.work.filter(function (w) { return w.row !== "main"; });
+    var edu = D.education.filter(function (e) { return e.status === "done" && isYM(e.start) && isYM(e.end); });
+
+    var eduBars = edu.map(function (e) {
+      var left = pct(idx(e.start)), right = pct(idx(e.end) + 1);
+      var note = e.endNote ? " · " + e.endNote.charAt(0).toUpperCase() + e.endNote.slice(1) : "";
+      return '<a href="#education" class="lane" style="' + LANE_A + "; left: " + left.toFixed(3) + "%; width: " + (right - left).toFixed(3) + '%">' +
+        '<div style="' + TITLE + '; font-size: 15px">' + esc(e.timelineTitle || e.title) + "</div>" +
+        '<div style="' + SUB + '">' + esc(fmt(e.start) + " → " + fmt(e.end) + note) + "</div>" +
+        '<div style="position: absolute; left: 0; right: 0; bottom: 7px; border-top: 2px dashed #8A8A85"></div>' +
+        '<div style="' + DOT + '#FFFFFF; border: 2px solid #121212; box-sizing: border-box"></div>' +
+        '<div style="position: absolute; right: -6px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #121212"></div>' +
+        "</a>";
+    }).join("");
+
+    var yearCells = "";
+    for (var y = firstYear; y <= lastYear; y++) yearCells += '<div style="padding: 0 0 14px 10px">' + y + "</div>";
+    var today = ((NOW - START) / SPAN).toFixed(4);
+
+    document.getElementById("work").innerHTML =
+      '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
+      '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 40px">' +
+      "<div>" + kicker("ROOM 02 — WORK, " + firstYear + " → TODAY") + h2("Chronology") + "</div>" +
+      '<p style="margin: 0; max-width: 420px; color: ' + MUTED + '; font-size: 15px">' + esc(D.chronologyIntro) + "</p></div>" +
+      '<div style="overflow-x: auto; padding-top: 28px; margin-top: -28px">' +
+      '<div style="min-width: 920px; position: relative">' +
+      '<div style="display: flex"><div style="width: 140px; flex: none"></div>' +
+      '<div class="yeargrid" style="flex: 1; display: grid; grid-template-columns: repeat(' + years + ", minmax(0, 1fr)); " + MONO + "; font-size: 13px; color: #121212; font-weight: 500; " + gridVars + '">' + yearCells + "</div></div>" +
+      (main.length ? lane("Work experience", main.map(function (w) { return bar(w, true); }).join(""), "border-top: 1px solid #DCDCD7") : "") +
+      (side.length ? lane("", side.map(function (w) { return bar(w, false); }).join("")) : "") +
+      (edu.length ? lane("Education", eduBars, "border-top: 1px solid #DCDCD7; border-bottom: 1px solid #DCDCD7") : "") +
+      '<div style="position: absolute; top: 0; bottom: 0; left: calc(140px + (100% - 140px) * ' + today + "); border-left: 1px dashed " + ACC + '; pointer-events: none"></div>' +
+      '<div style="position: absolute; top: -26px; left: calc(140px + (100% - 140px) * ' + today + "); transform: translateX(-100%); padding-right: 8px; " + MONO + "; font-size: 11px; color: " + ACC + '; white-space: nowrap">TODAY ↓</div>' +
+      "</div></div></div>";
+  }
+
+  /* ---------- WORK DETAILS ---------- */
+  var jobs = D.work.slice().sort(function (a, b) {
+    var ea = a.end ? idx(a.end) : Infinity, eb = b.end ? idx(b.end) : Infinity;
+    return eb - ea || idx(b.start) - idx(a.start);
+  });
+
+  function renderDetails() {
+    var n = jobs.length;
+    var tabs = jobs.map(function (w, i) {
+      return '<a href="#job-' + esc(w.id) + '" class="tab" data-tab="' + i + '" style="flex: 1 0 190px; display: block; padding: 14px 4px 12px; margin-bottom: -1px; text-decoration: none; color: ' + MUTED + '; border-bottom: 2px solid transparent">' +
+        '<div style="' + MONO + '; font-size: 12px">' + pad(i + 1) + " · " + esc(rangeShort(w.start, w.end)) + "</div>" +
+        '<div style="' + SG + '; font-weight: 600; font-size: 16px; white-space: nowrap">' + esc(w.tab || w.org) + "</div></a>";
+    }).join("");
+
+    var cards = jobs.map(function (w, i) {
+      var points = w.points.map(function (p) {
+        return "<li>" + (typeof p === "string" ? esc(p) : '<strong style="font-weight: 600">' + esc(p.lead) + "</strong> — " + esc(p.text)) + "</li>";
+      }).join("");
+      var chips = w.stack.map(techChip).join("");
+      return '<article id="job-' + esc(w.id) + '" data-job="' + i + '" class="job ' + (i === 0 ? "on" : "dim") + '" style="scroll-margin-top: 150px; background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 40px; display: flex; flex-wrap: wrap; gap: 40px">' +
+        '<figure style="flex: 1 1 340px; margin: 0; min-width: 0">' +
+        (w.logo ? logoTile(w.logo, w.org + " logo", w.logoHeight) : '<div style="' + SG + '; font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin-bottom: 18px">' + esc(w.org) + "</div>") +
+        (w.image
+          ? '<div style="border: 1px solid #DCDCD7; padding: 14px; background: #FFFFFF">' + plate(w.image, w.imagePlaceholder, "4 / 5", w.caption, w.imagePosition) + "</div>" +
+            '<figcaption style="margin-top: 12px; ' + MONO + '; font-size: 12px; color: ' + MUTED + '">Plate ' + pad(i + 1) + " — " + esc(w.caption) + "</figcaption>"
+          : "") +
+        "</figure>" +
+        '<div style="flex: 1.3 1 420px; min-width: 0">' +
+        '<div style="display: flex; justify-content: space-between; gap: 16px; ' + MONO + '; font-size: 13px"><span style="color: ' + ACC + '">' + esc(range(w.start, w.end)) + '</span><span style="color: ' + MUTED + '">' + pad(i + 1) + " / " + pad(n) + "</span></div>" +
+        '<h3 style="margin: 14px 0 4px; ' + SG + '; font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em">' + esc(w.role) + "</h3>" +
+        '<div style="font-size: 15px; color: ' + MUTED + '">' + esc([w.org, w.place, w.type].filter(Boolean).join(" · ")) + "</div>" +
+        '<p style="margin: 18px 0 0; font-size: 15px; color: #3A3A37; font-style: italic">' + esc(w.summary) + "</p>" +
+        '<ul style="margin: 16px 0 0; padding-left: 18px; font-size: 15px; display: flex; flex-direction: column; gap: 6px">' + points + "</ul>" +
+        '<div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px">' + chips + "</div>" +
+        "</div></article>";
+    }).join("");
+
+    document.getElementById("work-details").innerHTML =
+      '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">' +
+      '<h2 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em">In detail</h2>' +
+      '<div style="' + MONO + '; font-size: 13px; color: ' + MUTED + '">Most recent first — scroll through</div></div>' +
+      '<div style="position: sticky; top: 61px; z-index: 10; margin: 0 -40px 40px; padding: 0 40px; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #DCDCD7">' +
+      '<div style="display: flex; overflow-x: auto">' + tabs + "</div></div>" +
+      '<div style="display: flex; flex-direction: column; gap: 48px">' + cards + "</div>";
+  }
+
+  // focus the card in the middle of the screen, dim the rest, underline its tab
+  function setActive(i) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-job]"), function (el) {
+      var on = +el.getAttribute("data-job") === i;
+      el.classList.toggle("on", on);
+      el.classList.toggle("dim", !on);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (el) {
+      var on = +el.getAttribute("data-tab") === i;
+      el.style.color = on ? "#121212" : MUTED;
+      el.style.borderBottomColor = on ? ACC : "transparent";
+    });
+  }
+  function watchJobs() {
+    setActive(0);
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setActive(+e.target.getAttribute("data-job")); });
+    }, { rootMargin: "-40% 0px -50% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-job]"), function (el) { io.observe(el); });
+  }
+
+  /* ---------- AI ---------- */
+  function renderAI() {
+    var a = D.ai;
+    var uses = a.uses.map(function (u, i) {
+      return '<div style="display: flex; gap: 16px"><span style="' + MONO + "; font-size: 13px; color: " + ACC + '; padding-top: 2px">' + pad(i + 1) + "</span>" +
+        '<div><div style="font-weight: 600">' + esc(u.title) + '</div><div style="font-size: 15px; color: #3A3A37">' + esc(u.text) + "</div></div></div>";
+    }).join("");
+    var policy = a.policy.map(function (p) {
+      return '<div><div style="font-weight: 600">' + esc(p.title) + '</div><div style="color: ' + MUTED + '">' + esc(p.text) + "</div></div>";
+    }).join("");
+    var tools = a.tools.map(techChip).join("");
+    document.getElementById("ai").innerHTML =
+      '<div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 88px">' +
+      kicker("ROOM 03 — AI", "margin-bottom: 40px; text-align: center") +
+      '<div class="float" style="max-width: 920px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 6px; box-shadow: 0 48px 80px -48px rgba(18,18,18,0.45); padding: 48px; display: flex; flex-wrap: wrap; gap: 48px">' +
+      '<div style="flex: 1.2 1 380px; min-width: 0">' +
+      '<h2 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 36px; letter-spacing: -0.02em; line-height: 1.1">' + esc(a.title) + "</h2>" +
+      '<p style="margin: 14px 0 28px; color: ' + MUTED + '; font-size: 15px">' + esc(a.subtitle) + "</p>" +
+      '<div style="display: flex; flex-direction: column; gap: 20px">' + uses + "</div></div>" +
+      '<div style="flex: 1 1 300px; min-width: 0; border-left: 1px solid #ECECE9; padding-left: 40px">' +
+      '<div style="' + MONO + "; font-size: 12px; color: " + MUTED + '; letter-spacing: 0.04em; margin-bottom: 18px; text-transform: uppercase">' + esc(a.policyTitle) + "</div>" +
+      '<div style="display: flex; flex-direction: column; gap: 18px; font-size: 15px">' + policy + "</div>" +
+      '<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px; ' + MONO + '; font-size: 12px">' + tools + "</div>" +
+      "</div></div></div>";
+  }
+
+  /* ---------- EDUCATION ---------- */
+  function renderEducation() {
+    var list = D.education;
+    var html = kicker("ROOM 04 — EDUCATION") + h2("Education", "0 0 40px");
+    list.forEach(function (e, i) {
+      var last = i === list.length - 1;
+      var planned = e.status === "planned";
+      var dates =
+        '<div style="display: flex; flex-direction: column; justify-content: space-between; text-align: right; ' + (last ? "" : "padding-bottom: 40px; ") + MONO + "; font-size: 12px; color: " + MUTED + '">' +
+        '<div><div style="font-size: 14px; color: #121212">' + esc(fmt(e.end)) + "</div>" + esc(e.endNote || "") + "</div>" +
+        '<div><div style="font-size: 14px; color: #121212">' + esc(fmt(e.start)) + "</div>started</div></div>";
+      var node = planned
+        ? '<div style="position: absolute; left: calc(50% - 6px); top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #121212; background: #FFFFFF; box-sizing: border-box"></div>'
+        : e.featured
+          ? '<div style="position: absolute; left: calc(50% - 7px); top: 4px; width: 14px; height: 14px; border-radius: 50%; background: ' + ACC + '"></div>'
+          : '<div style="position: absolute; left: calc(50% - 6px); top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #121212"></div>';
+      var rail = '<div style="position: relative"><div style="position: absolute; left: 50%; top: ' + (i === 0 ? 6 : 0) + 'px; bottom: 0; border-left: 1px solid #CFCFCA"></div>' + node + "</div>";
+
+      var body;
+      if (planned) {
+        body = '<div style="border: 1px dashed #CFCFCA; border-radius: 4px; padding: 28px 32px">' +
+          '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 24px">' + esc(e.title) + "</h3>" +
+          '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>" +
+          '<p style="margin: 12px 0 0; font-size: 15px; color: ' + MUTED + '">' + esc(e.summary) + "</p></div>";
+      } else if (e.featured) {
+        var text = (e.thesis ? "Thesis: <em>" + esc(e.thesis) + "</em>" + (e.thesisNote ? ", " + esc(e.thesisNote) : "") + ". " : "") + esc(e.summary || "");
+        var files = (e.files || []).map(function (f) {
+          var inner = ICON_DOC + '<div><div style="font-size: 14px; font-weight: 600">' + esc(f.label) + '</div><div style="' + MONO + "; font-size: 11px; color: " + MUTED + '">' + (f.url ? "PDF — open ↗" : "[PDF — add file]") + "</div></div>";
+          return fileBox(f, inner, "display: flex; gap: 12px; align-items: center; border-radius: 4px; padding: 14px; background: #FAFAF8; text-decoration: none");
+        }).join("");
+        body = '<div style="border: 1px solid #DCDCD7; border-radius: 4px; padding: 32px; box-shadow: 0 24px 48px -36px rgba(18,18,18,0.35)">' +
+          '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline">' +
+          '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 26px">' + esc(e.title) + "</h3>" +
+          (e.tag ? '<span style="' + MONO + "; font-size: 12px; color: " + ACC + '">' + esc(e.tag) + "</span>" : "") + "</div>" +
+          '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>" +
+          '<p style="margin: 14px 0 0; font-size: 15px; color: #3A3A37">' + text + "</p>" +
+          (files ? '<div style="margin-top: 22px; ' + MONO + "; font-size: 12px; color: " + MUTED + '; letter-spacing: 0.04em">PINNED FILES</div>' +
+            '<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px">' + files + "</div>" : "") +
+          "</div>";
+      } else {
+        var chips = (e.files || []).map(function (f) {
+          return fileBox(f, ICON_DOC_SM + '<span style="font-size: 14px; font-weight: 600">' + esc(f.label) + "</span>",
+            "display: inline-flex; gap: 12px; align-items: center; border-radius: 4px; padding: 12px 14px; background: #FAFAF8; text-decoration: none; margin-right: 8px");
+        }).join("");
+        body = '<div style="border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px">' +
+          '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 24px">' + esc(e.title) + "</h3>" +
+          '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>" +
+          '<p style="margin: 12px 0 ' + (chips ? 16 : 0) + "px; font-size: 15px; color: " + MUTED + '">' + esc(e.summary) + "</p>" + chips + "</div>";
+      }
+      html += '<div style="display: grid; grid-template-columns: 132px 40px minmax(0, 1fr)">' + dates + rail +
+        '<div style="' + (last ? "" : "padding-bottom: 40px") + '">' + body + "</div></div>";
+    });
+    document.getElementById("education").innerHTML = html;
+  }
+
+  /* ---------- SIDE PROJECTS ---------- */
+  function renderProjects() {
+    var rows = D.projects.map(function (p, i) {
+      var title = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" style="text-decoration: none">' + esc(p.title) + " ↗</a>" : esc(p.title);
+      return '<div class="prow" style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 18px 8px; border-bottom: 1px solid #DCDCD7; align-items: baseline">' +
+        '<span style="width: 40px; ' + MONO + "; font-size: 13px; color: " + MUTED + '">' + pad(i + 1) + "</span>" +
+        '<span style="flex: 1 1 160px; ' + SG + "; font-weight: 600; font-size: 22px" + (p.placeholder ? "; color: #8A8A85" : "") + '">' + title + "</span>" +
+        '<span style="flex: 3 1 340px; font-size: 15px; color: ' + (p.placeholder ? MUTED : "#3A3A37") + '">' + esc(p.text) + "</span>" +
+        '<span style="flex: 1.4 1 200px; ' + MONO + "; font-size: 12px; color: " + MUTED + '">' + esc(p.stack) + "</span>" +
+        '<span style="width: 72px; text-align: right; ' + MONO + "; font-size: 12px" + (p.ongoing ? "; color: " + ACC : "") + '">' + esc(p.ongoing ? "Ongoing" : p.year) + "</span></div>";
+    }).join("");
+    document.getElementById("projects").innerHTML =
+      '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
+      '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">' +
+      "<div>" + kicker("ROOM 05 — SIDE PROJECTS") + h2(D.projectsTitle) + "</div>" +
+      link(D.contact.github, esc(D.contact.github.replace(/^https?:\/\//, "")) + " ↗", MONO + "; font-size: 13px; color: " + ACC + "; text-decoration: none; padding: 10px 0") +
+      "</div>" +
+      '<div style="border-top: 1px solid #121212">' + rows + "</div></div>";
+  }
+
+  /* ---------- EVENTS ---------- */
+  function renderEvents() {
+    var list = D.events;
+    var html = kicker("ROOM 06 — EVENTS") + h2(D.eventsTitle, "0 0 40px");
+    list.forEach(function (ev, i) {
+      var last = i === list.length - 1;
+      var photos = ev.photos || [];
+      var date = '<div style="text-align: right; ' + MONO + "; font-size: 12px; color: " + MUTED + '"><div style="font-size: 14px; color: #121212">' + esc(fmt(ev.date)) + "</div>" + esc(ev.place) + "</div>";
+      var mark = ev.featured
+        ? '<div style="position: absolute; left: calc(50% - 7px); top: 4px; width: 14px; height: 14px; transform: rotate(45deg); background: ' + ACC + '"></div>'
+        : '<div style="position: absolute; left: calc(50% - 6px); top: 5px; width: 12px; height: 12px; transform: rotate(45deg); background: #121212"></div>';
+      var rail = '<div style="position: relative"><div style="position: absolute; left: 50%; top: ' + (i === 0 ? 6 : 0) + "px; " + (last ? "height: 12px" : "bottom: 0") + '; border-left: 1px solid #CFCFCA"></div>' + mark + "</div>";
+      var head = '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline">' +
+        '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 24px">' + esc(ev.title) + "</h3>" +
+        '<span class="kind" style="' + MONO + "; font-size: 12px; color: " + (ev.featured ? ACC : MUTED) + '">' + esc(ev.kind) + "</span></div>";
+      var card;
+      var real = photos.filter(Boolean);
+      if (ev.logo || real.length) {
+        card = '<div style="background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px">' + head +
+          '<p style="margin: 10px 0 20px; font-size: 15px; color: #3A3A37">' + esc(ev.text) + "</p>" +
+          (ev.logo ? '<div style="aspect-ratio: 16 / 6; max-width: 720px; border: 1px solid #DCDCD7; overflow: hidden; margin-bottom: 14px"><img src="' + esc(ev.logo) + '" alt="' + esc(ev.title) + ' logo" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block"></div>' : "") +
+          (real.length
+            ? '<figure style="margin: 0; max-width: 720px"><div style="border: 1px solid #DCDCD7; padding: 12px; background: #FFFFFF"><div class="ph" style="aspect-ratio: 16 / 9"><img src="' + esc(real[0]) + '" alt="' + esc(ev.photoCaption || ev.title) + '" loading="lazy"></div></div>' +
+              (ev.photoCaption ? '<figcaption style="margin-top: 10px; ' + MONO + "; font-size: 12px; color: " + MUTED + '">' + esc(ev.photoCaption) + "</figcaption>" : "") + "</figure>"
+            : "") + "</div>";
+      } else if (photos.length > 1) {
+        card = '<div style="background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px">' + head +
+          '<p style="margin: 10px 0 20px; font-size: 15px; color: #3A3A37">' + esc(ev.text) + "</p>" +
+          '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 640px">' +
+          photos.map(function (src, k) { return smallPhoto(src, "[Photo " + (k + 1) + "]"); }).join("") + "</div></div>";
+      } else {
+        card = '<div style="background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">' +
+          '<div style="flex: 2 1 300px; min-width: 0">' + head +
+          '<p style="margin: 10px 0 0; font-size: 15px; color: ' + (ev.placeholder ? MUTED : "#3A3A37") + '">' + esc(ev.text) + "</p></div>" +
+          (photos.length ? smallPhoto(photos[0], "[Photo]", "flex: 0 1 220px; ") : "") + "</div>";
+      }
+      html += '<div style="display: grid; grid-template-columns: 132px 40px minmax(0, 1fr)">' + date + rail +
+        '<div style="' + (last ? "" : "padding-bottom: 48px") + '">' + card + "</div></div>";
+    });
+    document.getElementById("events").innerHTML = '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 64px">' + html + "</div>";
+  }
+
+  /* ---------- CONTACT ---------- */
+  function renderContact() {
+    var c = D.contact;
+    function cell(label, value) {
+      return '<div><div style="' + MONO + "; font-size: 12px; color: " + MUTED + '; margin-bottom: 6px">' + label + "</div>" + value + "</div>";
+    }
+    document.getElementById("contact").innerHTML =
+      '<div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 40px">' +
+      kicker("EXIT — CONTACT", "margin-bottom: 24px") +
+      '<h2 style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(40px, 5.5vw, 72px); letter-spacing: -0.03em; line-height: 1.05">' + esc(c.heading) + "</h2>" +
+      '<a href="mailto:' + esc(c.email) + '" style="display: inline-block; margin-top: 28px; ' + SG + "; font-size: clamp(22px, 2.6vw, 32px); color: " + ACC + '; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; word-break: break-all">' + esc(c.email) + "</a>" +
+      '<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-top: 1px solid #DCDCD7; padding-top: 28px; font-size: 15px">' +
+      cell("LINKEDIN", link(c.linkedin, esc(c.linkedinLabel) + " ↗", "text-decoration: none")) +
+      cell("GITHUB", link(c.github, esc(c.githubLabel) + " ↗", "text-decoration: none")) +
+      cell("BASED IN", esc(c.basedIn)) +
+      cell("CV", c.cv ? '<a href="' + esc(c.cv) + '" download style="text-decoration: none">Download CV — PDF ↓</a>' : '<span style="color: ' + MUTED + '">[Download CV — PDF]</span>') +
+      "</div>" +
+      '<div style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; ' + MONO + "; font-size: 12px; color: " + MUTED + '">' +
+      "<span>© " + now.getFullYear() + " " + esc(D.person.name) + '</span><a href="#about" style="text-decoration: none">Back to top ↑</a></div></div>';
+  }
+
+  /* ---------- boot ---------- */
+  document.title = D.site.title || document.title;
+  document.querySelector('[data-text="person.name"]').textContent = D.person.name;
+  Array.prototype.forEach.call(document.querySelectorAll(".accent"), function (el) { el.style.color = ACC; });
+  renderAbout();
+  renderChronology();
+  renderDetails();
+  renderAI();
+  renderEducation();
+  renderProjects();
+  renderEvents();
+  renderContact();
+  watchJobs();
+})();
+</script>
+</body>
+</html>
