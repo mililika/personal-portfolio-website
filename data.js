@@ -18,7 +18,7 @@ window.PORTFOLIO = {
     name: "Mykhailo Kazymyr",
     headline: ["Software Engineer", "building data-heavy", "web apps."], // one entry per line
     intro:
-      "Hi, I'm Mykhailo, a software engineer with 3.5 years of working-student experience in " +
+      "Hi, I'm Mykhailo, a software engineer with 3 years of experience in " +
       "Java/Spring Boot, Node.js/TypeScript, SQL and React, and a B.Sc. in Information Systems from TUM.",
     location: "Munich & Nuremberg, Germany",
     locationFlag: "de",
@@ -162,13 +162,6 @@ window.PORTFOLIO = {
       { who: "ai", title: "Review and summary", text: "A second pass reviews the change and summarises it, with a risk rating." },
       { who: "me", title: "Decision", text: "I read the summary, check the risky parts and decide what ships." },
     ],
-    setupTitle: "Setting up the project for agents",
-    setup: [
-      "A plan split into self-contained sections, each with its goal, dependencies and decisions already made",
-      "Rules on what must and must not be done, written where the agent reads them",
-      "CI guards that fail the build when one of those rules is broken",
-      "A team knowledge base built from our docs, so agents follow our conventions",
-    ],
     toolsTitle: "Tools I use",
     tools: ["Claude Code", "Codex", "Claude", "Google Gemini", "OpenAI API", "GitHub Actions", "n8n"],
     // closing statement at the very end of the section
@@ -246,6 +239,16 @@ window.PORTFOLIO = {
       image: "assets/images/orava-icon.png",
       url: "https://orava-theta.vercel.app/",
       repo: "https://github.com/mililika/Orava",
+    },
+    {
+      title: "This portfolio",
+      text:
+        "The site you're on: one static page rendered from a single data file, no framework or build step. " +
+        "Hosted on GitHub Pages on my own domain, every push to main goes live. Built with Claude Code using the loop below.",
+      stack: ["HTML & CSS", "JavaScript", "GitHub Pages", "Claude Code"],
+      year: "Nov 2026",
+      image: "assets/icons/favicon.svg",
+      url: "https://github.com/mililika/personal-portfolio-website",
     },
     {
       title: "Homeserver",
@@ -342,5 +345,7 @@ window.PORTFOLIO = {
     "Obsidian": { icon: "obsidian", color: "#7C3AED" },
     "Notion": { icon: "notion", color: "#121212" },
     "Claude": { icon: "claude", color: "#D97757" },
+    "HTML & CSS": { glyph: "api", color: "#E34F26" },
+    "GitHub Pages": { glyph: "layers", color: "#121212" },
   },
 };

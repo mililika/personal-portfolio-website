@@ -392,9 +392,9 @@ a{color:inherit}a:hover{opacity:.8}
       '<div style="max-width: 700px">' + essay + "</div>" +
       '<div style="margin-top: 26px; padding-top: 32px; border-top: 1px solid #ECECE9; display: flex; flex-wrap: wrap; gap: 36px 48px">' +
       '<div style="flex: 1.2 1 340px; min-width: 0"><div style="' + LBL + '; margin-bottom: 18px">' + esc(a.workflowTitle) + "</div>" + loop + "</div>" +
-      '<div style="flex: 1 1 280px; min-width: 0; align-self: flex-start; background: #FAFAF8; border: 1px solid #ECECE9; border-radius: 4px; padding: 24px 26px">' +
-      '<div style="' + LBL + '; margin-bottom: 14px">' + esc(a.setupTitle) + "</div>" +
-      '<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #3A3A37">' + setup + "</ul></div>" +
+      (setup ? '<div style="flex: 1 1 280px; min-width: 0; align-self: flex-start; background: #FAFAF8; border: 1px solid #ECECE9; border-radius: 4px; padding: 24px 26px">' +
+        '<div style="' + LBL + '; margin-bottom: 14px">' + esc(a.setupTitle) + "</div>" +
+        '<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #3A3A37">' + setup + "</ul></div>" : "") +
       "</div>" +
       '<div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ECECE9">' +
       '<div style="' + LBL + '; margin-bottom: 14px">' + esc(a.toolsTitle) + "</div>" +
