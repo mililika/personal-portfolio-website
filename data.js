@@ -10,19 +10,25 @@
 */
 window.PORTFOLIO = {
   site: {
-    title: "Mykhailo Kazymyr — Portfolio",
+    title: "Mykhailo Kazymyr",
     accent: "#2445D6", // try "#121212", "#C2410C" or "#0F766E"
   },
 
   person: {
     name: "Mykhailo Kazymyr",
-    headline: ["Full Stack Developer", "building data-heavy", "web apps."], // one entry per line
+    headline: ["Software Engineer", "building data-heavy", "web apps."], // one entry per line
     intro:
-      "Hi, I'm Mykhailo — 3.5 years of working-student experience in Java/Spring Boot, Node.js/TypeScript, SQL and React. " +
-      "TUM Information Systems graduate, based in Munich, fluent in German and English.",
-    location: "Munich, Germany",
-    languages: "German C1 · English fluent · Ukrainian native",
-    status: "Open to full-time roles from Jan 2027", // shown in the accent colour; set to "" to hide
+      "Hi, I'm Mykhailo, a software engineer with 3.5 years of working-student experience in " +
+      "Java/Spring Boot, Node.js/TypeScript, SQL and React, and a B.Sc. in Information Systems from TUM.",
+    location: "Munich & Nuremberg, Germany",
+    locationFlag: "de",
+    // flag: "de", "gb" or "ua" (drawn in the page)
+    languages: [
+      { flag: "de", text: "German C1" },
+      { flag: "gb", text: "English fluent" },
+      { flag: "ua", text: "Ukrainian native" },
+    ],
+    status: "Open to full-time roles", // shown in the accent colour; set to "" to hide
     portrait: "assets/images/portrait.jpeg",
     portraitPosition: "47% 30%", // which part of the photo stays in the frame
     portraitPlaceholder: "[Portrait photo]",
@@ -36,17 +42,14 @@ window.PORTFOLIO = {
     linkedinLabel: "mykhailo-kazymyr",
     github: "https://github.com/mililika",
     githubLabel: "mililika",
-    basedIn: "Munich, Germany",
+    basedIn: "Munich & Nuremberg, Germany",
     cv: "assets/docs/kazymyr-mykhailo-cv.pdf", // null shows a placeholder
   },
 
-  chronologyIntro:
-    "One main role running since April 2023, with part-time positions in parallel, alongside my studies. Select a line to jump to its details.",
-
   /*
     Work: drawn on the chronology and as detail cards (ordered by end date, newest first).
-    row: "main" = the top lane (long-running role), "side" = the part-time lane below it.
-    timeline: the label on the chronology line.
+    row: "main" = the main role, drawn in the accent colour; "side" = part-time roles.
+    The chronology shows each job on its own row: "role at org", then dates · type · place.
     points: plain strings, or { lead, text } for a bold lead-in.
     stack: names; the 2-letter badge comes from `abbreviations` below.
   */
@@ -54,13 +57,12 @@ window.PORTFOLIO = {
     {
       id: "retcor",
       row: "main",
-      role: "Full Stack Developer, Java/React",
+      role: "Software Engineer, Java/React",
       org: "retcor GmbH",
       place: "Remote, Germany",
       type: "Working student",
       start: "2023-04",
       end: null,
-      timeline: { title: "retcor GmbH — Full Stack Developer, Java/React" },
       tab: "retcor GmbH",
       summary: "Internal ledger analytics and tax reporting platform serving major banks and traders.",
       points: [
@@ -82,11 +84,11 @@ window.PORTFOLIO = {
       role: "Software Engineering Tutor",
       org: "Technical University of Munich",
       place: "Munich",
+      short: "TUM", // shorter name for the chronology
       type: "Part-time",
       start: "2025-04",
       end: "2026-03",
-      timeline: { title: "Technical University of Munich", note: "SE Tutor" },
-      tab: "TUM — SE Tutor",
+      tab: "TUM · SE Tutor",
       summary: "Taught two groups of about 20 students each per semester in weekly sessions, reviewing code and explaining solutions.",
       points: [
         { lead: "Software Engineering for Business Applications", text: "Spring Boot, JPA/Hibernate, SQL, REST APIs, Spring Security" },
@@ -96,7 +98,7 @@ window.PORTFOLIO = {
       logo: "assets/images/tum-logo.png",
       image: "assets/images/tum-seba-tutor.jpeg",
       imagePosition: "50% 30%",
-      caption: "Tutoring at TUM",
+      caption: "Tutoring at TUM. A joke photo, not my serious face :)",
     },
     {
       id: "pitchpower",
@@ -107,7 +109,6 @@ window.PORTFOLIO = {
       type: "Part-time",
       start: "2024-06",
       end: "2024-10",
-      timeline: { title: "PitchPower.ai", note: "Engineer" },
       tab: "PitchPower.ai",
       summary: "B2B platform for AI-generated sales pitches.",
       points: [
@@ -129,14 +130,13 @@ window.PORTFOLIO = {
       type: "Part-time",
       start: "2023-05",
       end: "2023-09",
-      timeline: { title: "WriteMore.io", note: "Intern" },
       tab: "WriteMore.io",
       summary: "Cloud-based writing platform with AI-powered writing assistance.",
       points: [
         "Delivered React/TypeScript features and fixes for a Notion-like editor, including Firebase notifications and user badges",
       ],
       stack: ["React", "TypeScript", "Next.js", "BlockNote.js", "Firebase", "Tailwind CSS"],
-      logo: "assets/images/writemore-logo.png",
+      logo: "assets/images/writemore-logo-white.png",
       image: null,
       caption: "Notion-like editor",
     },
@@ -144,40 +144,47 @@ window.PORTFOLIO = {
 
   ai: {
     title: "How I work with AI",
-    subtitle: "Where it earns its place in my daily work.",
-    uses: [
-      { title: "Agentic coding", text: "Claude Code and Codex for implementation, refactoring and reviews." },
-      { title: "Team knowledge base for agents", text: "Skills and reference files built from team docs at retcor, so agents follow our conventions." },
-      { title: "LLM features in products", text: "Prompt and context engineering for OpenAI calls at PitchPower.ai." },
-      { title: "Personal automation", text: "n8n workflows on my homeserver, e.g. Telegram → Gemini → TickTick tasks." },
+    // a short essay, one string per paragraph
+    essay: [
+      "AI writes most of my code now, but it doesn't own any of it. My part moved up a level: " +
+        "understanding the problem, deciding what a good result looks like, and saying yes or no to what comes back.",
+      "What an agent produces is only as good as what it's given. So I put the time in up front: a clearly " +
+        "defined outcome, the edge cases written down, and a project an agent can find its way around, with " +
+        "enough context on how things should and shouldn't be done.",
+      "That's how I turned Orava from a hackathon prototype into a production app with staging, CI and " +
+        "automated deploys in a few days, and it's how we work at retcor GmbH.",
     ],
-    policyTitle: "My policy",
-    policy: [
-      { title: "Review", text: "[How you check AI-written code before it ships]" },
-      { title: "Data", text: "[What you never share with a model]" },
-      { title: "Disclosure", text: "[When and how you mention AI help]" },
+    workflowTitle: "The loop",
+    // who: "me" or "ai"
+    workflow: [
+      { who: "me", title: "Concept", text: "Understand the problem, define a clear outcome, think through the edge cases." },
+      { who: "ai", title: "Implementation", text: "The agent writes the code against that brief." },
+      { who: "ai", title: "Review and summary", text: "A second pass reviews the change and summarises it, with a risk rating." },
+      { who: "me", title: "Decision", text: "I read the summary, check the risky parts and decide what ships." },
     ],
-    tools: ["Claude Code", "Codex", "OpenAI API", "n8n"],
+    setupTitle: "Setting up the project for agents",
+    setup: [
+      "A plan split into self-contained sections, each with its goal, dependencies and decisions already made",
+      "Rules on what must and must not be done, written where the agent reads them",
+      "CI guards that fail the build when one of those rules is broken",
+      "A team knowledge base built from our docs, so agents follow our conventions",
+    ],
+    toolsTitle: "Tools I use",
+    tools: ["Claude Code", "Codex", "Claude", "Google Gemini", "OpenAI API", "GitHub Actions", "n8n"],
+    // closing statement at the very end of the section
+    closing:
+      "I truly believe we're still responsible for the results. An agent can take on the work, " +
+      "but not the responsibility: nothing ships without me checking the output.",
   },
 
   /*
     Education, newest first.
     status: "planned" draws a dashed card; featured: true gets the accent dot, shadow and "Pinned files" grid.
     start/end: "YYYY-MM" or any text (e.g. "[Start]"). endNote is the small word under the end date.
-    Entries with real dates and status "done" are also drawn on the chronology.
+    logo: optional image shown next to the title.
+    Entries with real dates and status "done" are also drawn on the chronology, unless timeline: false.
   */
   education: [
-    {
-      id: "msc",
-      status: "planned",
-      title: "M.Sc. [Praktische Informatik / Wirtschaftsinformatik]",
-      org: "FernUniversität in Hagen",
-      start: "[Start]",
-      end: "Ongoing",
-      endNote: "next",
-      summary: "[One-line summary — remove this entry if you prefer]",
-      files: [],
-    },
     {
       id: "bsc",
       status: "done",
@@ -185,69 +192,86 @@ window.PORTFOLIO = {
       title: "B.Sc. Information Systems",
       tag: "Wirtschaftsinformatik",
       org: "Technical University of Munich (TUM) · Munich",
-      timelineTitle: "B.Sc. Information Systems — TUM",
+      timelineTitle: "B.Sc. Information Systems, TUM",
       start: "2023-10",
       end: "2026-11",
       endNote: "graduated",
       thesis: "Adaptivity between ACID and BASE in Concurrent Updates",
       thesisNote: "defended October 2026",
-      summary: "[Short summary — focus areas, favourite courses, grade]",
+      summary: "Computer science combined with business, economics and maths. Strongest in software engineering: Introduction to Software Engineering (1.0), the bachelor project and thesis (both 1.3), and a practical course on data analysis with generative AI (1.3).",
+      logo: "assets/images/tum-logo.png",
       files: [
-        { label: "Bachelor's thesis", url: null },
-        { label: "B.Sc. diploma", url: null },
-        { label: "Transcript of records", url: null },
+        { label: "Bachelor's thesis", url: "assets/docs/kazymyr-bachelor-thesis.pdf" },
+        { label: "Preliminary degree certificate", url: "assets/docs/tum-preliminary-degree-certificate.pdf" },
       ],
     },
     {
-      id: "earlier",
+      id: "tum-informatik",
       status: "done",
-      title: "[Previous degree or school]",
-      org: "[Institution · City]",
-      start: "[Start]",
-      end: "[End]",
-      endNote: "finished",
-      summary: "[Short summary]",
-      files: [{ label: "[Certificate — PDF]", url: null }],
+      title: "B.Sc. Informatik",
+      org: "Technical University of Munich (TUM) · Munich",
+      start: "2021-09",
+      end: "2023-09",
+      logo: "assets/images/tum-logo.png",
+      timeline: false,
+      files: [],
+    },
+    {
+      id: "kpi",
+      status: "done",
+      title: "Faculty of Informatics and Computer Technology",
+      org: "Igor Sikorsky Kyiv Polytechnic Institute (KPI) · Kyiv",
+      start: "2020-09",
+      end: "2021-06",
+      logo: "assets/images/kpi-logo.png",
+      timeline: false,
+      files: [],
     },
   ],
 
   projectsTitle: "Things I've built",
+  // stack: names drawn with their icon from `tech` below (or a plain string)
+  // image: a square picture shown before the title; glyph: a drawn icon instead ("server", "agent")
+  // url: the title links here; repo: an extra "Code" link
   projects: [
     {
       title: "Orava",
-      text: "Money-coach mascot concept for S-Bank's “Personal Economic Trainer” challenge, built with my team at Junction 2026.",
-      stack: "[Stack]",
-      year: "2026",
-      url: null,
+      text:
+        "Hackathon project from Junction 2026 (S-Bank challenge) that I rewrote to be production-ready. " +
+        "A squirrel money coach that scores your month and explains it with Google Gemini. " +
+        "Staging and production environments, API on Google Cloud Run, web app on Vercel, " +
+        "deployed through GitHub Actions, with AI-written summaries on every pull request.",
+      stack: ["TypeScript", "Expo", "NestJS", "PostgreSQL", "Supabase", "Google Gemini", "Google Cloud", "Docker", "GitHub Actions", "Vercel"],
+      year: "Nov 2026",
+      image: "assets/images/orava-icon.png",
+      url: "https://orava-theta.vercel.app/",
+      repo: "https://github.com/mililika/Orava",
     },
     {
       title: "Homeserver",
-      text: "Self-hosted side projects and files on a Linux VPS — PhotoPrism, n8n and Obsidian LiveSync on my own domain.",
-      stack: "Docker · Nginx · SSL · Cloudflare Tunnels",
+      text: "Self-hosted services on my own small physical server at home: PhotoPrism, n8n and Obsidian LiveSync, behind Nginx with SSL on my own domain.",
+      stack: ["Linux", "Docker", "Nginx", "Cloudflare", "n8n", "Obsidian"],
+      glyph: "server",
       ongoing: true,
       url: null,
     },
     {
-      title: "Inbox-to-task bot",
-      text: "n8n pipeline that turns Telegram messages into TickTick tasks using an LLM.",
-      stack: "n8n · Gemini · Telegram",
-      year: "[Year]",
+      title: "Agent-managed knowledge base",
+      text: "An AI agent keeps a knowledge base of my projects up to date and runs my personal automations.",
+      stack: ["Notion", "Claude"],
+      glyph: "agent",
+      ongoing: true,
       url: null,
     },
     {
       title: "Loquela",
-      text: "University project — an adaptive language-learning platform with AI-generated exercises.",
-      stack: "React · Firebase",
-      year: "[Year]",
-      url: null,
-    },
-    {
-      placeholder: true,
-      title: "[Project]",
-      text: "[One-line description]",
-      stack: "[Stack]",
-      year: "[Year]",
-      url: null,
+      text:
+        "University project: an AI language-learning assistant for English, German and Ukrainian: generated writing, reading, " +
+        "grammar and vocabulary tasks with detailed feedback, level checks and a daily practice streak.",
+      stack: ["React", "Firebase"],
+      year: "2023",
+      image: "assets/images/loquela-icon.png",
+      url: "https://loquela.mililika.uk/",
     },
   ],
 
@@ -264,28 +288,9 @@ window.PORTFOLIO = {
       kind: "Hackathon",
       date: "Nov 2026",
       place: "Espoo, Finland",
-      text: "Built Orava with my team for S-Bank's “Personal Economic Trainer” challenge — a money-coach mascot concept. [Result / what you took away]",
-      logo: "assets/images/junction-logo.jpg",
+      text: "Built Orava with my team for S-Bank's “Personal Economic Trainer” challenge: a money-coach mascot concept. [Result / what you took away]",
       photos: ["assets/images/hackathon-image.jpeg"],
-      photoCaption: "My team at Junction 2026",
-    },
-    {
-      placeholder: true,
-      title: "[Event name]",
-      kind: "[Meetup / Conference]",
-      date: "[Date]",
-      place: "[City]",
-      text: "[What it was and what you did there]",
-      photos: [null],
-    },
-    {
-      placeholder: true,
-      title: "[Event name]",
-      kind: "[Gathering]",
-      date: "[Date]",
-      place: "[City]",
-      text: "[What it was and what you did there]",
-      photos: [null],
+      photoCaption: "My team",
     },
   ],
 
@@ -325,5 +330,17 @@ window.PORTFOLIO = {
     "Claude Code": { icon: "claude", color: "#D97757" },
     "Codex": { icon: "openai", color: "#412991" },
     "n8n": { icon: "n8n", color: "#EA4B71" },
+    "Expo": { icon: "expo", color: "#121212" },
+    "NestJS": { icon: "nestjs", color: "#E0234E" },
+    "Supabase": { icon: "supabase", color: "#3ECF8E" },
+    "Google Gemini": { icon: "googlegemini", color: "#8E75B2" },
+    "Google Cloud": { icon: "googlecloud", color: "#4285F4" },
+    "GitHub Actions": { icon: "githubactions", color: "#2088FF" },
+    "Linux": { icon: "linux", color: "#121212" },
+    "Nginx": { icon: "nginx", color: "#009639" },
+    "Cloudflare": { icon: "cloudflare", color: "#F38020" },
+    "Obsidian": { icon: "obsidian", color: "#7C3AED" },
+    "Notion": { icon: "notion", color: "#121212" },
+    "Claude": { icon: "claude", color: "#D97757" },
   },
 };

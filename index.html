@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mykhailo Kazymyr — Portfolio</title>
-<meta name="description" content="Mykhailo Kazymyr — Full Stack Developer in Munich. Java/Spring Boot, Node.js/TypeScript, SQL and React.">
+<title>Mykhailo Kazymyr</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Mykhailo Kazymyr, Software Engineer in Munich. Java/Spring Boot, Node.js/TypeScript, SQL and React.">
 <!--
   Design template. Content comes from data.js; edit that file, not this one.
   Fonts: Inter, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1), self-hosted in assets/fonts.
@@ -45,9 +46,9 @@ a{color:inherit}a:hover{opacity:.8}
 <div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5E5A">
 <a href="#about" style="text-decoration: none; padding: 6px 0">About</a>
 <a href="#work" style="text-decoration: none; padding: 6px 0">Work</a>
+<a href="#projects" style="text-decoration: none; padding: 6px 0">Projects</a>
 <a href="#ai" style="text-decoration: none; padding: 6px 0">AI</a>
 <a href="#education" style="text-decoration: none; padding: 6px 0">Education</a>
-<a href="#projects" style="text-decoration: none; padding: 6px 0">Projects</a>
 <a href="#events" style="text-decoration: none; padding: 6px 0">Events</a>
 <a href="#contact" class="accent" style="text-decoration: none; padding: 6px 0">Contact</a>
 </div>
@@ -55,7 +56,7 @@ a{color:inherit}a:hover{opacity:.8}
 </header>
 
 <!-- ABOUT -->
-<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end"></section>
+<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center"></section>
 
 <!-- WORK OVERVIEW -->
 <section id="work" style="border-top: 1px solid #ECECE9; background: #FAFAF8"></section>
@@ -63,14 +64,14 @@ a{color:inherit}a:hover{opacity:.8}
 <!-- WORK DETAILS -->
 <section id="work-details" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 88px"></section>
 
+<!-- SIDE PROJECTS -->
+<section id="projects" style="border-top: 1px solid #ECECE9"></section>
+
 <!-- AI -->
 <section id="ai" style="background: #FAFAF8; border-top: 1px solid #ECECE9; border-bottom: 1px solid #ECECE9"></section>
 
 <!-- EDUCATION -->
 <section id="education" style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 64px"></section>
-
-<!-- SIDE PROJECTS -->
-<section id="projects" style="border-top: 1px solid #ECECE9"></section>
 
 <!-- EVENTS -->
 <section id="events" style="background: #FAFAF8; border-top: 1px solid #ECECE9"></section>
@@ -100,9 +101,9 @@ a{color:inherit}a:hover{opacity:.8}
   function yr(s) { return s.split("-")[0]; }
   function fmt(s) { return s ? (isYM(s) ? mon(s) + " " + yr(s) : s) : "Present"; }
   // "Apr 2023 — Present" / "Jun 2024 — Oct 2024"
-  function range(a, b) { return fmt(a) + " — " + fmt(b); }
+  function range(a, b) { return fmt(a) + " – " + fmt(b); }
   // "Jun — Oct 2024" when both in one year
-  function rangeShort(a, b) { return b && yr(a) === yr(b) ? mon(a) + " — " + fmt(b) : range(a, b); }
+  function rangeShort(a, b) { return b && yr(a) === yr(b) ? mon(a) + " – " + fmt(b) : range(a, b); }
   // "May–Sep 2023" / "Apr 2025–Mar 2026"
   function rangeTight(a, b) { return b && yr(a) === yr(b) ? mon(a) + "–" + fmt(b) : fmt(a) + "–" + fmt(b); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -118,7 +119,9 @@ a{color:inherit}a:hover{opacity:.8}
     layers: '<path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/>',
     puzzle: '<path d="M10 4h4v2.500a1.500 1.500 0 103 0V4h3v5h-2.500a1.500 1.500 0 100 3H20v8h-5v-2.500a1.500 1.500 0 10-3 0V20H4v-5h2.500a1.500 1.500 0 100-3H4V4z" transform="scale(.9) translate(1.300 1)"/>',
     check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',
-    blocks: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>'
+    blocks: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+    server: '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
+    agent: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13.5h.01M15 13.5h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/>'
   };
   // coloured technology logo (Simple Icons file painted in its brand colour, or a drawn glyph)
   function techIcon(name, size) {
@@ -169,18 +172,36 @@ a{color:inherit}a:hover{opacity:.8}
     return f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener" style="' + box + '">' + inner + "</a>" : '<div style="' + box + '">' + inner + "</div>";
   }
 
+  // small country flags, drawn inline (emoji flags don't show on Windows)
+  var FLAGS = {
+    de: '<rect width="18" height="4" fill="#000"/><rect y="4" width="18" height="4" fill="#DD0000"/><rect y="8" width="18" height="4" fill="#FFCE00"/>',
+    ua: '<rect width="18" height="6" fill="#0057B7"/><rect y="6" width="18" height="6" fill="#FFD700"/>',
+    gb: '<rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#FFF" stroke-width="2.4"/><path d="M0 0L18 12M18 0L0 12" stroke="#C8102E" stroke-width="1"/><path d="M9 0v12M0 6h18" stroke="#FFF" stroke-width="4"/><path d="M9 0v12M0 6h18" stroke="#C8102E" stroke-width="2.2"/>'
+  };
+  function flag(code) {
+    if (!code || !FLAGS[code]) return "";
+    return '<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" style="flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(18,18,18,0.12)">' + FLAGS[code] + "</svg>";
+  }
+
   /* ---------- ABOUT ---------- */
   function renderAbout() {
     var p = D.person;
     document.getElementById("about").innerHTML =
       '<div style="flex: 999 1 560px; min-width: 0">' +
-      kicker("ROOM 01 — ABOUT", "margin-bottom: 28px") +
+      kicker("ROOM 01 · ABOUT", "margin-bottom: 28px") +
       '<h1 style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(44px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.03em">' + p.headline.map(esc).join("<br>") + "</h1>" +
       '<p style="margin: 32px 0 0; max-width: 620px; font-size: 19px; color: #3A3A37">' + esc(p.intro) + "</p>" +
-      '<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px 28px; ' + MONO + '; font-size: 13px; color: ' + MUTED + '">' +
-      "<span>" + esc(p.location) + "</span><span>" + esc(p.languages) + "</span>" +
-      (p.status ? '<span style="color: ' + ACC + '">' + esc(p.status) + "</span>" : "") +
-      "</div></div>" +
+      '<div style="margin-top: 36px; display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center; ' + MONO + '; font-size: 13px; color: #3A3A37">' +
+      '<span style="font-size: 11px; letter-spacing: 0.06em; color: ' + MUTED + '">LOCATION</span>' +
+      '<span style="display: inline-flex; align-items: center; gap: 8px">' + flag(p.locationFlag) + esc(p.location) + "</span>" +
+      '<span style="font-size: 11px; letter-spacing: 0.06em; color: ' + MUTED + '">LANGUAGES</span>' +
+      '<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px">' +
+      (Array.isArray(p.languages)
+        ? p.languages.map(function (l) { return '<span style="display: inline-flex; align-items: center; gap: 8px">' + flag(l.flag) + esc(l.text) + "</span>"; }).join("")
+        : esc(p.languages)) + "</span>" +
+      "</div>" +
+      (p.status ? '<div style="margin-top: 20px; ' + MONO + "; font-size: 13px; color: " + ACC + '">' + esc(p.status) + "</div>" : "") +
+      "</div>" +
       '<figure style="flex: 1 1 280px; max-width: 340px; margin: 0">' +
       '<div style="border: 1px solid #DCDCD7; padding: 16px; background: #FFFFFF; box-shadow: 0 24px 48px -28px rgba(18,18,18,0.35)">' +
       plate(p.portrait, p.portraitPlaceholder, "4 / 5", "Portrait of " + p.name, p.portraitPosition) + "</div>" +
@@ -190,7 +211,7 @@ a{color:inherit}a:hover{opacity:.8}
   /* ---------- WORK OVERVIEW (chronology) ---------- */
   function renderChronology() {
     var dated = D.work.map(function (w) { return w.start; })
-      .concat(D.education.filter(function (e) { return isYM(e.start); }).map(function (e) { return e.start; }));
+      .concat(D.education.filter(function (e) { return isYM(e.start) && e.timeline !== false; }).map(function (e) { return e.start; }));
     var firstYear = Math.min.apply(null, dated.map(function (s) { return +yr(s); }));
     var lastYear = now.getFullYear();
     var years = lastYear - firstYear + 1;
@@ -201,34 +222,39 @@ a{color:inherit}a:hover{opacity:.8}
     var LANE_A = "position: absolute; top: 12px; height: 62px; text-decoration: none; color: #121212; display: block";
     var TITLE = "padding-left: 4px; " + SG + "; font-weight: 600; white-space: nowrap";
     var SUB = "padding-left: 4px; " + MONO + "; font-size: 12px; color: " + MUTED + "; white-space: nowrap";
+    var ROW = 96; // vertical step between job rows
     var DOT = "position: absolute; left: -6px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: ";
 
-    function bar(w, main) {
+    // one job per row (level = row index), like a stepper. The label sits above the line; for jobs that
+    // start in the right half it is right-aligned to the line's end so it never runs off the chart.
+    function bar(w, main, level) {
       var left = pct(idx(w.start));
       var pos = w.end
         ? "left: " + left.toFixed(3) + "%; width: " + (pct(idx(w.end) + 1) - left).toFixed(3) + "%"
         : "left: " + left.toFixed(3) + "%; right: 0";
-      var color = w.end ? "#121212" : ACC;
-      var sub = main
-        ? fmt(w.start) + " → " + fmt(w.end) + " · " + w.type
-        : (w.timeline.note ? w.timeline.note + " · " : "") + rangeTight(w.start, w.end);
-      return '<a href="#job-' + esc(w.id) + '" class="lane" style="' + LANE_A + "; " + pos + '">' +
-        '<div style="' + TITLE + "; font-size: " + (main ? 16 : 15) + 'px">' + esc(w.timeline.title) + "</div>" +
-        '<div style="' + SUB + '">' + esc(sub) + "</div>" +
+      var color = main ? ACC : "#121212";
+      var flip = w.end && left > 50;
+      var sub = [main && !w.end ? fmt(w.start) + " → " + fmt(w.end) : rangeTight(w.start, w.end), w.type, w.place].filter(Boolean).join(" · ");
+      var pad = flip ? "padding: 0 4px 0 0" : "padding: 0 0 0 4px";
+      return '<a href="#job-' + esc(w.id) + '" class="lane" style="' + LANE_A + "; " + pos + "; top: " + (12 + (level || 0) * ROW) + 'px">' +
+        '<div style="position: absolute; bottom: 22px; ' + (flip ? "right: 0; text-align: right" : "left: 0") + '">' +
+        '<div style="' + TITLE + "; " + pad + "; font-size: " + (main ? 16 : 15) + 'px">' + esc(w.role) + ' <span style="font-weight: 500; color: ' + MUTED + '">at</span> ' + esc(w.short || w.org) + "</div>" +
+        '<div style="' + SUB + "; " + pad + '">' + esc(sub) + "</div></div>" +
         '<div class="bar" style="position: absolute; left: 0; right: ' + (w.end ? 0 : 10) + "px; bottom: 6px; height: 3px; background: " + color + '"></div>' +
         '<div style="' + DOT + color + '"></div>' +
-        (w.end ? "" : '<svg style="position: absolute; right: 0; bottom: 1px" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="' + ACC + '"></path></svg>') +
+        (w.end
+          ? '<div style="position: absolute; right: -6px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: ' + color + '"></div>'
+          : '<svg style="position: absolute; right: 0; bottom: 1px" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="' + color + '"></path></svg>') +
         "</a>";
     }
-    function lane(label, inner, border) {
+    function lane(label, inner, border, rows) {
       return '<div style="display: flex' + (border ? "; " + border : "") + '">' +
         "<div " + LABEL + ">" + esc(label) + "</div>" +
-        '<div class="yeargrid" style="flex: 1; position: relative; height: 84px; ' + gridVars + '">' + inner + "</div></div>";
+        '<div class="yeargrid" style="flex: 1; position: relative; height: ' + (84 + ((rows || 1) - 1) * ROW + (rows > 1 ? 16 : 0)) + 'px; ' + gridVars + '">' + inner + "</div></div>";
     }
 
-    var main = D.work.filter(function (w) { return w.row === "main"; });
-    var side = D.work.filter(function (w) { return w.row !== "main"; });
-    var edu = D.education.filter(function (e) { return e.status === "done" && isYM(e.start) && isYM(e.end); });
+    var steps = D.work.slice().sort(function (a, b) { return idx(a.start) - idx(b.start); });
+    var edu = D.education.filter(function (e) { return e.status === "done" && e.timeline !== false && isYM(e.start) && isYM(e.end); });
 
     var eduBars = edu.map(function (e) {
       var left = pct(idx(e.start)), right = pct(idx(e.end) + 1);
@@ -248,15 +274,12 @@ a{color:inherit}a:hover{opacity:.8}
 
     document.getElementById("work").innerHTML =
       '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
-      '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 40px">' +
-      "<div>" + kicker("ROOM 02 — WORK, " + firstYear + " → TODAY") + h2("Chronology") + "</div>" +
-      '<p style="margin: 0; max-width: 420px; color: ' + MUTED + '; font-size: 15px">' + esc(D.chronologyIntro) + "</p></div>" +
+      '<div style="margin-bottom: 40px">' + kicker("ROOM 02 · WORK, " + firstYear + " → TODAY") + h2("Chronology") + "</div>" +
       '<div style="overflow-x: auto; padding-top: 28px; margin-top: -28px">' +
       '<div style="min-width: 920px; position: relative">' +
       '<div style="display: flex"><div style="width: 140px; flex: none"></div>' +
       '<div class="yeargrid" style="flex: 1; display: grid; grid-template-columns: repeat(' + years + ", minmax(0, 1fr)); " + MONO + "; font-size: 13px; color: #121212; font-weight: 500; " + gridVars + '">' + yearCells + "</div></div>" +
-      (main.length ? lane("Work experience", main.map(function (w) { return bar(w, true); }).join(""), "border-top: 1px solid #DCDCD7") : "") +
-      (side.length ? lane("", side.map(function (w) { return bar(w, false); }).join("")) : "") +
+      lane("Work experience", steps.map(function (w, i) { return bar(w, w.row === "main", i); }).join(""), "border-top: 1px solid #DCDCD7", steps.length) +
       (edu.length ? lane("Education", eduBars, "border-top: 1px solid #DCDCD7; border-bottom: 1px solid #DCDCD7") : "") +
       '<div style="position: absolute; top: 0; bottom: 0; left: calc(140px + (100% - 140px) * ' + today + "); border-left: 1px dashed " + ACC + '; pointer-events: none"></div>' +
       '<div style="position: absolute; top: -26px; left: calc(140px + (100% - 140px) * ' + today + "); transform: translateX(-100%); padding-right: 8px; " + MONO + "; font-size: 11px; color: " + ACC + '; white-space: nowrap">TODAY ↓</div>' +
@@ -279,7 +302,7 @@ a{color:inherit}a:hover{opacity:.8}
 
     var cards = jobs.map(function (w, i) {
       var points = w.points.map(function (p) {
-        return "<li>" + (typeof p === "string" ? esc(p) : '<strong style="font-weight: 600">' + esc(p.lead) + "</strong> — " + esc(p.text)) + "</li>";
+        return "<li>" + (typeof p === "string" ? esc(p) : '<strong style="font-weight: 600">' + esc(p.lead) + "</strong>: " + esc(p.text)) + "</li>";
       }).join("");
       var chips = w.stack.map(techChip).join("");
       return '<article id="job-' + esc(w.id) + '" data-job="' + i + '" class="job ' + (i === 0 ? "on" : "dim") + '" style="scroll-margin-top: 150px; background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 40px; display: flex; flex-wrap: wrap; gap: 40px">' +
@@ -303,7 +326,7 @@ a{color:inherit}a:hover{opacity:.8}
     document.getElementById("work-details").innerHTML =
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">' +
       '<h2 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em">In detail</h2>' +
-      '<div style="' + MONO + '; font-size: 13px; color: ' + MUTED + '">Most recent first — scroll through</div></div>' +
+      '<div style="' + MONO + '; font-size: 13px; color: ' + MUTED + '">Most recent first, scroll through</div></div>' +
       '<div style="position: sticky; top: 61px; z-index: 10; margin: 0 -40px 40px; padding: 0 40px; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #DCDCD7">' +
       '<div style="display: flex; overflow-x: auto">' + tabs + "</div></div>" +
       '<div style="display: flex; flex-direction: column; gap: 48px">' + cards + "</div>";
@@ -334,33 +357,63 @@ a{color:inherit}a:hover{opacity:.8}
   /* ---------- AI ---------- */
   function renderAI() {
     var a = D.ai;
-    var uses = a.uses.map(function (u, i) {
-      return '<div style="display: flex; gap: 16px"><span style="' + MONO + "; font-size: 13px; color: " + ACC + '; padding-top: 2px">' + pad(i + 1) + "</span>" +
-        '<div><div style="font-weight: 600">' + esc(u.title) + '</div><div style="font-size: 15px; color: #3A3A37">' + esc(u.text) + "</div></div></div>";
+    var LBL = MONO + "; font-size: 12px; color: " + MUTED + "; letter-spacing: 0.06em; text-transform: uppercase";
+    var essay = (a.essay || []).map(function (t) {
+      return '<p style="margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: #3A3A37">' + esc(t) + "</p>";
     }).join("");
-    var policy = a.policy.map(function (p) {
-      return '<div><div style="font-weight: 600">' + esc(p.title) + '</div><div style="color: ' + MUTED + '">' + esc(p.text) + "</div></div>";
+
+    // the loop: a vertical stepper, "me" steps filled in the accent colour, "ai" steps outlined
+    var steps = a.workflow || [];
+    var loop = steps.map(function (st, i) {
+      var me = st.who === "me";
+      var last = i === steps.length - 1;
+      var node = '<div style="position: relative; display: flex; justify-content: center">' +
+        (last ? "" : '<div style="position: absolute; top: 28px; bottom: -6px; left: 50%; border-left: 1px solid #CFCFCA"></div>') +
+        '<div style="width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + MONO + "; font-size: 12px; " +
+        (me ? "background: " + ACC + "; color: #FFFFFF" : "background: #FFFFFF; border: 1.5px solid #121212; color: #121212") + '">' + (i + 1) + "</div></div>";
+      var tag = '<span style="' + MONO + "; font-size: 11px; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 3px; " +
+        (me ? "color: " + ACC + "; background: rgba(36,69,214,0.08)" : "color: #3A3A37; background: #F1F1EE") + '">' + (me ? "ME" : "AI") + "</span>";
+      return '<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px">' + node +
+        '<div style="padding: 3px 0 ' + (last ? 0 : 22) + 'px">' +
+        '<div style="display: flex; align-items: center; gap: 10px"><span style="font-weight: 600">' + esc(st.title) + "</span>" + tag + "</div>" +
+        '<div style="margin-top: 4px; font-size: 15px; color: #3A3A37">' + esc(st.text) + "</div></div></div>";
     }).join("");
-    var tools = a.tools.map(techChip).join("");
+
+    var setup = (a.setup || []).map(function (t) {
+      return '<li style="padding-left: 4px">' + esc(t) + "</li>";
+    }).join("");
+    var tools = (a.tools || []).map(techChip).join("");
+
     document.getElementById("ai").innerHTML =
       '<div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 88px">' +
-      kicker("ROOM 03 — AI", "margin-bottom: 40px; text-align: center") +
-      '<div class="float" style="max-width: 920px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 6px; box-shadow: 0 48px 80px -48px rgba(18,18,18,0.45); padding: 48px; display: flex; flex-wrap: wrap; gap: 48px">' +
-      '<div style="flex: 1.2 1 380px; min-width: 0">' +
-      '<h2 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 36px; letter-spacing: -0.02em; line-height: 1.1">' + esc(a.title) + "</h2>" +
-      '<p style="margin: 14px 0 28px; color: ' + MUTED + '; font-size: 15px">' + esc(a.subtitle) + "</p>" +
-      '<div style="display: flex; flex-direction: column; gap: 20px">' + uses + "</div></div>" +
-      '<div style="flex: 1 1 300px; min-width: 0; border-left: 1px solid #ECECE9; padding-left: 40px">' +
-      '<div style="' + MONO + "; font-size: 12px; color: " + MUTED + '; letter-spacing: 0.04em; margin-bottom: 18px; text-transform: uppercase">' + esc(a.policyTitle) + "</div>" +
-      '<div style="display: flex; flex-direction: column; gap: 18px; font-size: 15px">' + policy + "</div>" +
-      '<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px; ' + MONO + '; font-size: 12px">' + tools + "</div>" +
-      "</div></div></div>";
+      kicker("ROOM 04 · AI", "margin-bottom: 40px; text-align: center") +
+      '<div class="float" style="max-width: 980px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 6px; box-shadow: 0 48px 80px -48px rgba(18,18,18,0.45); padding: 48px">' +
+      '<h2 style="margin: 0 0 22px; ' + SG + '; font-weight: 600; font-size: 36px; letter-spacing: -0.02em; line-height: 1.1">' + esc(a.title) + "</h2>" +
+      '<div style="max-width: 700px">' + essay + "</div>" +
+      '<div style="margin-top: 26px; padding-top: 32px; border-top: 1px solid #ECECE9; display: flex; flex-wrap: wrap; gap: 36px 48px">' +
+      '<div style="flex: 1.2 1 340px; min-width: 0"><div style="' + LBL + '; margin-bottom: 18px">' + esc(a.workflowTitle) + "</div>" + loop + "</div>" +
+      '<div style="flex: 1 1 280px; min-width: 0; align-self: flex-start; background: #FAFAF8; border: 1px solid #ECECE9; border-radius: 4px; padding: 24px 26px">' +
+      '<div style="' + LBL + '; margin-bottom: 14px">' + esc(a.setupTitle) + "</div>" +
+      '<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #3A3A37">' + setup + "</ul></div>" +
+      "</div>" +
+      '<div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #ECECE9">' +
+      '<div style="' + LBL + '; margin-bottom: 14px">' + esc(a.toolsTitle) + "</div>" +
+      '<div style="display: flex; flex-wrap: wrap; gap: 8px">' + tools + "</div></div>" +
+      (a.closing ? '<p style="margin: 36px 0 0; padding-left: 20px; border-left: 3px solid ' + ACC + "; " + SG + '; font-weight: 500; font-size: 22px; line-height: 1.4; letter-spacing: -0.01em; color: #121212; max-width: 760px">' + esc(a.closing) + "</p>" : "") +
+      "</div></div>";
   }
 
   /* ---------- EDUCATION ---------- */
+  // title block with the institution's logo on its left, when there is one
+  function eduHead(e, inner) {
+    if (!e.logo) return inner;
+    return '<div style="display: flex; gap: 20px; align-items: center">' +
+      '<img src="' + esc(e.logo) + '" alt="' + esc(e.org.split(" · ")[0]) + ' logo" style="height: 48px; width: auto; flex: none; display: block">' +
+      '<div style="flex: 1; min-width: 0">' + inner + "</div></div>";
+  }
   function renderEducation() {
     var list = D.education;
-    var html = kicker("ROOM 04 — EDUCATION") + h2("Education", "0 0 40px");
+    var html = kicker("ROOM 05 · EDUCATION") + h2("Education", "0 0 40px");
     list.forEach(function (e, i) {
       var last = i === list.length - 1;
       var planned = e.status === "planned";
@@ -384,14 +437,15 @@ a{color:inherit}a:hover{opacity:.8}
       } else if (e.featured) {
         var text = (e.thesis ? "Thesis: <em>" + esc(e.thesis) + "</em>" + (e.thesisNote ? ", " + esc(e.thesisNote) : "") + ". " : "") + esc(e.summary || "");
         var files = (e.files || []).map(function (f) {
-          var inner = ICON_DOC + '<div><div style="font-size: 14px; font-weight: 600">' + esc(f.label) + '</div><div style="' + MONO + "; font-size: 11px; color: " + MUTED + '">' + (f.url ? "PDF — open ↗" : "[PDF — add file]") + "</div></div>";
+          var inner = ICON_DOC + '<div><div style="font-size: 14px; font-weight: 600">' + esc(f.label) + '</div><div style="' + MONO + "; font-size: 11px; color: " + MUTED + '">' + (f.url ? "PDF · open ↗" : "[PDF, add file]") + "</div></div>";
           return fileBox(f, inner, "display: flex; gap: 12px; align-items: center; border-radius: 4px; padding: 14px; background: #FAFAF8; text-decoration: none");
         }).join("");
         body = '<div style="border: 1px solid #DCDCD7; border-radius: 4px; padding: 32px; box-shadow: 0 24px 48px -36px rgba(18,18,18,0.35)">' +
-          '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline">' +
-          '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 26px">' + esc(e.title) + "</h3>" +
-          (e.tag ? '<span style="' + MONO + "; font-size: 12px; color: " + ACC + '">' + esc(e.tag) + "</span>" : "") + "</div>" +
-          '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>" +
+          eduHead(e,
+            '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline">' +
+            '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 26px">' + esc(e.title) + "</h3>" +
+            (e.tag ? '<span style="' + MONO + "; font-size: 12px; color: " + ACC + '">' + esc(e.tag) + "</span>" : "") + "</div>" +
+            '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>") +
           '<p style="margin: 14px 0 0; font-size: 15px; color: #3A3A37">' + text + "</p>" +
           (files ? '<div style="margin-top: 22px; ' + MONO + "; font-size: 12px; color: " + MUTED + '; letter-spacing: 0.04em">PINNED FILES</div>' +
             '<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px">' + files + "</div>" : "") +
@@ -402,9 +456,11 @@ a{color:inherit}a:hover{opacity:.8}
             "display: inline-flex; gap: 12px; align-items: center; border-radius: 4px; padding: 12px 14px; background: #FAFAF8; text-decoration: none; margin-right: 8px");
         }).join("");
         body = '<div style="border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px">' +
-          '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 24px">' + esc(e.title) + "</h3>" +
-          '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>" +
-          '<p style="margin: 12px 0 ' + (chips ? 16 : 0) + "px; font-size: 15px; color: " + MUTED + '">' + esc(e.summary) + "</p>" + chips + "</div>";
+          eduHead(e,
+            '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 24px">' + esc(e.title) + "</h3>" +
+            '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>") +
+          (e.summary ? '<p style="margin: 12px 0 0; font-size: 15px; color: ' + MUTED + '">' + esc(e.summary) + "</p>" : "") +
+          (chips ? '<div style="margin-top: 16px">' + chips + "</div>" : "") + "</div>";
       }
       html += '<div style="display: grid; grid-template-columns: 132px 40px minmax(0, 1fr)">' + dates + rail +
         '<div style="' + (last ? "" : "padding-bottom: 40px") + '">' + body + "</div></div>";
@@ -416,17 +472,26 @@ a{color:inherit}a:hover{opacity:.8}
   function renderProjects() {
     var rows = D.projects.map(function (p, i) {
       var title = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" style="text-decoration: none">' + esc(p.title) + " ↗</a>" : esc(p.title);
-      return '<div class="prow" style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 18px 8px; border-bottom: 1px solid #DCDCD7; align-items: baseline">' +
+      var pic = p.image
+        ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #ECECE9; object-fit: cover; flex: none; display: block">'
+        : p.glyph && GLYPHS[p.glyph]
+          ? '<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #DCDCD7; background: #FAFAF8; flex: none; display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + ACC + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + GLYPHS[p.glyph] + "</svg></span>"
+          : "";
+      var repo = p.repo ? '<a href="' + esc(p.repo) + '" target="_blank" rel="noopener" style="display: inline-block; margin-top: 4px; ' + MONO + "; font-size: 12px; font-weight: 400; color: " + ACC + '; text-decoration: none">Code on GitHub ↗</a>' : "";
+      return '<div class="prow" style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 18px 8px; border-bottom: 1px solid #DCDCD7; align-items: flex-start">' +
         '<span style="width: 40px; ' + MONO + "; font-size: 13px; color: " + MUTED + '">' + pad(i + 1) + "</span>" +
-        '<span style="flex: 1 1 160px; ' + SG + "; font-weight: 600; font-size: 22px" + (p.placeholder ? "; color: #8A8A85" : "") + '">' + title + "</span>" +
+        '<span style="flex: 1 1 220px; display: flex; gap: 14px; align-items: flex-start">' + pic +
+          '<span style="' + SG + "; font-weight: 600; font-size: 22px; line-height: 1.2; padding-top: " + (pic ? 8 : 0) + "px" + (p.placeholder ? "; color: #8A8A85" : "") + '">' + title + (repo ? "<br>" + repo : "") + "</span></span>" +
         '<span style="flex: 3 1 340px; font-size: 15px; color: ' + (p.placeholder ? MUTED : "#3A3A37") + '">' + esc(p.text) + "</span>" +
-        '<span style="flex: 1.4 1 200px; ' + MONO + "; font-size: 12px; color: " + MUTED + '">' + esc(p.stack) + "</span>" +
+        '<span style="flex: 1.4 1 200px; ' + MONO + "; font-size: 12px; color: " + MUTED + (Array.isArray(p.stack) ? '; display: flex; flex-wrap: wrap; gap: 6px 14px">' +
+          p.stack.map(function (n) { return '<span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap">' + techIcon(n, 14) + esc(n) + "</span>"; }).join("")
+          : '">' + esc(p.stack)) + "</span>" +
         '<span style="width: 72px; text-align: right; ' + MONO + "; font-size: 12px" + (p.ongoing ? "; color: " + ACC : "") + '">' + esc(p.ongoing ? "Ongoing" : p.year) + "</span></div>";
     }).join("");
     document.getElementById("projects").innerHTML =
       '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">' +
-      "<div>" + kicker("ROOM 05 — SIDE PROJECTS") + h2(D.projectsTitle) + "</div>" +
+      "<div>" + kicker("ROOM 03 · SIDE PROJECTS") + h2(D.projectsTitle) + "</div>" +
       link(D.contact.github, esc(D.contact.github.replace(/^https?:\/\//, "")) + " ↗", MONO + "; font-size: 13px; color: " + ACC + "; text-decoration: none; padding: 10px 0") +
       "</div>" +
       '<div style="border-top: 1px solid #121212">' + rows + "</div></div>";
@@ -435,7 +500,7 @@ a{color:inherit}a:hover{opacity:.8}
   /* ---------- EVENTS ---------- */
   function renderEvents() {
     var list = D.events;
-    var html = kicker("ROOM 06 — EVENTS") + h2(D.eventsTitle, "0 0 40px");
+    var html = kicker("ROOM 06 · EVENTS") + h2(D.eventsTitle, "0 0 40px");
     list.forEach(function (ev, i) {
       var last = i === list.length - 1;
       var photos = ev.photos || [];
@@ -482,14 +547,14 @@ a{color:inherit}a:hover{opacity:.8}
     }
     document.getElementById("contact").innerHTML =
       '<div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 40px">' +
-      kicker("EXIT — CONTACT", "margin-bottom: 24px") +
+      kicker("EXIT · CONTACT", "margin-bottom: 24px") +
       '<h2 style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(40px, 5.5vw, 72px); letter-spacing: -0.03em; line-height: 1.05">' + esc(c.heading) + "</h2>" +
       '<a href="mailto:' + esc(c.email) + '" style="display: inline-block; margin-top: 28px; ' + SG + "; font-size: clamp(22px, 2.6vw, 32px); color: " + ACC + '; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; word-break: break-all">' + esc(c.email) + "</a>" +
       '<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-top: 1px solid #DCDCD7; padding-top: 28px; font-size: 15px">' +
       cell("LINKEDIN", link(c.linkedin, esc(c.linkedinLabel) + " ↗", "text-decoration: none")) +
       cell("GITHUB", link(c.github, esc(c.githubLabel) + " ↗", "text-decoration: none")) +
       cell("BASED IN", esc(c.basedIn)) +
-      cell("CV", c.cv ? '<a href="' + esc(c.cv) + '" download style="text-decoration: none">Download CV — PDF ↓</a>' : '<span style="color: ' + MUTED + '">[Download CV — PDF]</span>') +
+      cell("CV", c.cv ? '<a href="' + esc(c.cv) + '" download style="text-decoration: none">Download CV (PDF) ↓</a>' : '<span style="color: ' + MUTED + '">[Download CV (PDF)]</span>') +
       "</div>" +
       '<div style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; ' + MONO + "; font-size: 12px; color: " + MUTED + '">' +
       "<span>© " + now.getFullYear() + " " + esc(D.person.name) + '</span><a href="#about" style="text-decoration: none">Back to top ↑</a></div></div>';
@@ -502,9 +567,9 @@ a{color:inherit}a:hover{opacity:.8}
   renderAbout();
   renderChronology();
   renderDetails();
+  renderProjects();
   renderAI();
   renderEducation();
-  renderProjects();
   renderEvents();
   renderContact();
   watchJobs();
