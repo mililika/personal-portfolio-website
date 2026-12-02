@@ -18,7 +18,7 @@ window.PORTFOLIO = {
     name: "Mykhailo Kazymyr",
     headline: ["Software Engineer", "focused on building", "reliable systems."], // one entry per line
     intro:
-      "Hi, I'm Mykhailo, a software engineer with 3 years of experience in " +
+      "Hi, I'm Mykhailo, a software engineer with 4 years of experience in " +
       "Java/Spring Boot, Node.js/TypeScript, SQL and React, and a B.Sc. in Information Systems from TUM.",
     location: "Munich & Nuremberg, Germany",
     locationFlag: "de",
