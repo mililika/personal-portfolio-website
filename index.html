@@ -234,6 +234,16 @@ a{color:inherit}a:hover{opacity:.8}
   function arrows(html) { return html.replace(/ → /g, ARROW); }
   // "Jun — Oct 2024" when both in one year
   function rangeShort(a, b) { return range(a, b); }
+  // length of a position, counting both the first and the last month ("Present" counts up to this month):
+  // "6 mos", "1 yr", "3 yrs 9 mos"
+  function duration(a, b) {
+    var end = b ? idx(b) : new Date().getFullYear() * 12 + new Date().getMonth();
+    var m = end - idx(a) + 1, y = Math.floor(m / 12), r = m % 12;
+    var parts = [];
+    if (y) parts.push(y + (y === 1 ? " yr" : " yrs"));
+    if (r) parts.push(r + (r === 1 ? " mo" : " mos"));
+    return parts.join(" ");
+  }
   function rangeTight(a, b) { return range(a, b); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function esc(s) {
@@ -447,7 +457,7 @@ a{color:inherit}a:hover{opacity:.8}
         : "left: " + left.toFixed(3) + "%; right: 0";
       var color = main ? ACC : "#121212";
       var flip = w.end && left > 50;
-      var sub = [range(w.start, w.end), w.type, w.place].filter(Boolean).join(" · ");
+      var sub = [range(w.start, w.end), duration(w.start, w.end), w.type, w.place].filter(Boolean).join(" · ");
       var pad = flip ? "padding: 0 4px 0 0" : "padding: 0 0 0 4px";
       return '<a href="#job-' + esc(w.id) + '" class="lane" style="' + LANE_A + "; " + pos + "; top: " + (12 + (level || 0) * ROW) + 'px">' +
         '<div style="position: absolute; bottom: 22px; ' + (flip ? "right: 0; text-align: right" : "left: 0") + '">' +
@@ -494,7 +504,7 @@ a{color:inherit}a:hover{opacity:.8}
     function cvStep(en) {
       var w = en.w, main = en.kind === "work" && w.row === "main", isEdu = en.kind === "edu";
       var dot = isEdu ? "background: #FFFFFF; border: 2px solid #121212" : "background: " + (main ? ACC : "#121212");
-      var dates = range(w.start, w.end);
+      var dates = range(w.start, w.end) + (isEdu ? "" : " · " + duration(w.start, w.end));
       var title = isEdu ? esc(w.timelineTitle || w.title)
         : esc(w.role) + ' <span style="font-weight: 500; color: ' + MUTED + '">at</span> ' + esc(w.short || w.org);
       var sub = isEdu ? (w.org || "") : [w.type, w.place].filter(Boolean).join(" · ");
@@ -558,7 +568,7 @@ a{color:inherit}a:hover{opacity:.8}
           : "") +
         "</figure>" +
         '<div style="flex: 1.3 1 420px; min-width: 0">' +
-        '<div style="display: flex; justify-content: space-between; gap: 16px; ' + MONO + '; font-size: 13px"><span style="color: ' + ACC + '">' + esc(range(w.start, w.end)) + '</span><span style="color: ' + MUTED + '">' + pad(i + 1) + " / " + pad(n) + "</span></div>" +
+        '<div style="display: flex; justify-content: space-between; gap: 16px; ' + MONO + '; font-size: 13px"><span style="color: ' + ACC + '">' + esc(range(w.start, w.end)) + ' <span style="color: ' + MUTED + '">· ' + esc(duration(w.start, w.end)) + '</span></span><span style="color: ' + MUTED + '">' + pad(i + 1) + " / " + pad(n) + "</span></div>" +
         '<h3 class="job-h3" style="margin: 14px 0 4px; ' + SG + '; font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em">' + esc(w.role) + "</h3>" +
         '<div style="font-size: 15px; color: ' + MUTED + '">' + esc([w.org, w.place, w.type].filter(Boolean).join(" · ")) + "</div>" +
         '<p style="margin: 18px 0 0; font-size: 15px; color: #3A3A37; font-style: italic">' + esc(w.summary) + "</p>" +
