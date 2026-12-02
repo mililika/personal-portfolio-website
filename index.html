@@ -90,7 +90,8 @@ a{color:inherit}a:hover{opacity:.8}
 
 <noscript><p style="max-width: 1200px; margin: 40px auto; padding: 0 40px; font-family: Inter, sans-serif">This page needs JavaScript to show its content.</p></noscript>
 
-<script src="data.js"></script>
+<!-- load data.js with a unique query so browsers never show a stale cached copy after a push -->
+<script>document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function () {
   "use strict";
