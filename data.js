@@ -16,7 +16,7 @@ window.PORTFOLIO = {
 
   person: {
     name: "Mykhailo Kazymyr",
-    headline: ["Software Engineer", "building data-heavy", "web apps."], // one entry per line
+    headline: ["Software Engineer", "focused on building", "reliable systems."], // one entry per line
     intro:
       "Hi, I'm Mykhailo, a software engineer with 3 years of experience in " +
       "Java/Spring Boot, Node.js/TypeScript, SQL and React, and a B.Sc. in Information Systems from TUM.",
@@ -79,26 +79,44 @@ window.PORTFOLIO = {
       caption: "Ledger analytics platform",
     },
     {
-      id: "tum",
+      id: "tum-seba",
       row: "side",
-      role: "Software Engineering Tutor",
+      role: "Tutor, Software Engineering for Business Applications",
       org: "Technical University of Munich",
       place: "Munich",
       short: "TUM", // shorter name for the chronology
       type: "Part-time",
-      start: "2025-04",
+      start: "2025-10",
       end: "2026-03",
-      tab: "TUM · SE Tutor",
-      summary: "Taught two groups of about 20 students each per semester in weekly sessions, reviewing code and explaining solutions.",
+      tab: "TUM · SEBA Tutor",
+      summary: "Taught two groups of about 20 students in weekly sessions, reviewing code and explaining solutions.",
       points: [
-        { lead: "Software Engineering for Business Applications", text: "Spring Boot, JPA/Hibernate, SQL, REST APIs, Spring Security" },
-        { lead: "Introduction to Software Engineering", text: "microservices, MVC, design patterns, TDD and unit testing with JUnit" },
+        "Covered Spring Boot, JPA/Hibernate, SQL, REST APIs and Spring Security",
       ],
-      stack: ["Spring Boot", "JPA/Hibernate", "SQL", "REST APIs", "Spring Security", "Microservices", "MVC", "Design patterns", "TDD", "JUnit"],
+      stack: ["Spring Boot", "JPA/Hibernate", "SQL", "REST APIs", "Spring Security"],
       logo: "assets/images/tum-logo.png",
       image: "assets/images/tum-seba-tutor.jpeg",
       imagePosition: "50% 30%",
       caption: "Tutoring at TUM. A joke photo, not my serious face :)",
+    },
+    {
+      id: "tum-se",
+      row: "side",
+      role: "Tutor, Introduction to Software Engineering",
+      org: "Technical University of Munich",
+      place: "Munich",
+      short: "TUM",
+      type: "Part-time",
+      start: "2025-04",
+      end: "2025-09",
+      tab: "TUM · SE Tutor",
+      summary: "Taught two groups of about 20 students in weekly sessions, reviewing code and explaining solutions.",
+      points: [
+        "Covered microservices, MVC, design patterns, TDD and unit testing with JUnit",
+      ],
+      stack: ["Microservices", "MVC", "Design patterns", "TDD", "JUnit"],
+      logo: "assets/images/tum-logo.png",
+      image: null,
     },
     {
       id: "pitchpower",
@@ -142,33 +160,46 @@ window.PORTFOLIO = {
     },
   ],
 
+  // Stack overview shown right after About. `core` items are highlighted as what I use every day.
+  stack: {
+    title: "What I build with",
+    note: "Highlighted: what I use every day",
+    groups: [
+      { label: "Backend", items: ["Java", "Spring Boot", "Spring Security", "JPA/Hibernate", "Node.js", "NestJS", "REST APIs"] },
+      { label: "Frontend", items: ["React", "TypeScript", "JavaScript", "Redux", "Next.js", "Tailwind CSS"] },
+      { label: "Data", items: ["PostgreSQL", "SQL", "Supabase", "Firebase"] },
+      { label: "Infra & tooling", items: ["Docker", "Git", "GitHub Actions", "Jenkins", "Keycloak", "Google Cloud", "Linux"] },
+      { label: "AI", items: ["Claude Code", "OpenCode", "Codex", "Google Gemini", "OpenAI API", "Claude", "n8n"] },
+    ],
+    core: ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "SQL", "Docker", "Git", "Claude Code"],
+  },
+
   ai: {
     title: "How I work with AI",
+    // one-sentence position, shown as a quote under the title
+    quote:
+      "Agentic development brings immense gains to software delivery, but the responsibility for making " +
+      "software reliable, robust and easy to use still lies with humans.",
     // a short essay, one string per paragraph
     essay: [
-      "AI writes most of my code now, but it doesn't own any of it. My part moved up a level: " +
-        "understanding the problem, deciding what a good result looks like, and saying yes or no to what comes back.",
-      "What an agent produces is only as good as what it's given. So I put the time in up front: a clearly " +
-        "defined outcome, the edge cases written down, and a project an agent can find its way around, with " +
-        "enough context on how things should and shouldn't be done.",
-      "That's how I turned Orava from a hackathon prototype into a production app with staging, CI and " +
-        "automated deploys in a few days, and it's how we work at retcor GmbH.",
+      "That's the approach I bring to every project: I check the critical code myself, verify and test the " +
+        "output, and keep a conceptual understanding of the system I'm working on. I want to be able to walk through every change " +
+        "I bring, and explain how it was done and why it was done that way.",
+      "My main focus is finding the balance between working with human colleagues and with agents: making " +
+        "changes understandable for everyone and keeping documentation at the repo level, constantly reviewing " +
+        "and improving it, so everyone can understand the system. AI is part of every step, from the start of " +
+        "a feature to its finish. This is the workflow I follow:",
     ],
     workflowTitle: "The loop",
-    // who: "me" or "ai"
+    // who: "me", "ai" or "both"
     workflow: [
-      { who: "me", title: "Concept", text: "Understand the problem, define a clear outcome, think through the edge cases." },
-      { who: "ai", title: "Implementation", text: "The agent writes the code against that brief." },
-      { who: "ai", title: "Review and summary", text: "A second pass reviews the change and summarises it, with a risk rating." },
-      { who: "me", title: "Decision", text: "I read the summary, check the risky parts and decide what ships." },
+      { who: "both", title: "Planning and research", text: "I define the problem, the outcome and the edge cases. AI helps research the codebase and the options." },
+      { who: "ai", title: "Implementation", text: "The agent writes the code against the agreed plan." },
+      { who: "ai", title: "Review and summary", text: "A second pass reviews the change and summarises what it does." },
+      { who: "me", title: "Final verification", text: "I verify the result and run the checks before anything is merged." },
     ],
-    toolsTitle: "Tools I use",
-    tools: ["Claude Code", "Codex", "Claude", "Google Gemini", "OpenAI API", "GitHub Actions", "n8n"],
-    // closing statement at the very end of the section
-    closing:
-      "I truly believe we're still responsible for the results. An agent can take on the work, " +
-      "but not the responsibility: nothing ships without me checking the output.",
   },
+
 
   /*
     Education, newest first.
@@ -345,6 +376,7 @@ window.PORTFOLIO = {
     "Obsidian": { icon: "obsidian", color: "#7C3AED" },
     "Notion": { icon: "notion", color: "#121212" },
     "Claude": { icon: "claude", color: "#D97757" },
+    "OpenCode": { glyph: "terminal", color: "#121212" },
     "HTML & CSS": { glyph: "api", color: "#E34F26" },
     "GitHub Pages": { glyph: "layers", color: "#121212" },
   },
