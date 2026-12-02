@@ -18,7 +18,30 @@
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url("assets/fonts/jetbrains-mono-latin.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 *{box-sizing:border-box}
+/* Header: links inline on wider screens, behind a menu button on small ones */
+.nav-toggle{display:none}
+.ev-date-in{display:none}
+@media (max-width:760px){
+.wrap-nav{flex-wrap:nowrap !important;position:relative}
+.nav-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:-8px;border:0;border-radius:8px;background:transparent;color:#121212;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav-toggle:active{background:#F1F1EE}
+.nav-toggle path{transition:transform 200ms ease, opacity 200ms ease;transform-origin:12px 12px}
+.nav-toggle[aria-expanded="true"] .l1{transform:translateY(5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .l2{opacity:0}
+.nav-toggle[aria-expanded="true"] .l3{transform:translateY(-5px) rotate(-45deg)}
+.nav-links{display:none !important;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0 !important;padding:6px 20px 14px;background:#FFFFFF;border-bottom:1px solid #ECECE9;box-shadow:0 18px 30px -22px rgba(18,18,18,0.45);font-size:15px !important}
+.nav-links.open{display:flex !important}
+.nav-links a{padding:13px 0 !important;border-bottom:1px solid #F1F1EE}
+.nav-links a:last-child{border-bottom:0}
+}
+.arr{display:inline-block;vertical-align:-2px;margin:0 5px;flex:none}
+.tab .arr{width:11px;height:11px;margin:0 4px}
+.tabs-row{scrollbar-width:none}.tabs-row::-webkit-scrollbar{display:none}
 body{margin:0;background:#FFFFFF}
+/* never let the page move sideways: clip anything wider than the screen (clip, unlike hidden, keeps the sticky header working)
+   and stop the sideways bounce on touch screens and trackpads */
+#page{overflow-x:clip}
+html,body{overscroll-behavior-x:none}
 html{scroll-behavior:smooth}
 a{color:inherit}a:hover{opacity:.8}
 .ph{background:repeating-linear-gradient(135deg,#F3F3F1 0 10px,#ECECE9 10px 20px)}
@@ -30,9 +53,101 @@ a{color:inherit}a:hover{opacity:.8}
 .loop .node-row{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .loop .link{flex:1;height:1px;background:#CFCFCA;margin-right:-24px}
 @media (max-width:760px){.loop{grid-template-columns:1fr;gap:0}.loop .step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px}.loop .node-row{flex-direction:column;margin:0;align-self:stretch}.loop .link{width:1px;height:auto;margin:6px 0 0}.loop .body{padding-bottom:24px}}
+/* Small and medium screens: tighter spacing */
+@media (max-width:900px){
+.wrap{padding:52px 28px !important}
+.wrap-nav{padding:12px 28px !important}
+#about{gap:36px !important}
+.tabs-bar{margin:0 -28px 32px !important;padding:0 28px !important}
+.job{padding:28px !important;gap:28px !important}
+.ai-card{padding:32px !important}
+}
+@media (max-width:600px){
+.wrap{padding:40px 20px !important}
+.wrap-nav{padding:10px 20px !important}
+#about{gap:28px !important}
+.tabs-bar{margin:0 -20px 24px !important;padding:0 20px !important}
+.job{padding:20px !important;gap:20px !important}
+.ai-card{padding:22px !important}
+}
+/* Phones: smaller type, label/value pairs stacked (label on top, value below) */
+@media (max-width:760px){
+.hero-h1{font-size:36px !important}
+.hero-intro{font-size:16px !important;margin-top:22px !important}
+.kv{grid-template-columns:minmax(0,1fr) !important;gap:4px !important;margin-top:26px !important}
+.kv>*:nth-child(odd):not(:first-child){margin-top:14px}
+.sec-h2{font-size:32px !important}
+.job-h3{font-size:23px !important}
+.ai-h2{font-size:27px !important}
+.ai-quote{font-size:19px !important}
+.ai-p{font-size:15px !important}
+.contact-h2{font-size:32px !important}
+}
+/* Chronology on small and medium screens: vertical step cards (most recent first) that link to the job cards */
+.chrono-v{display:none}
+@media (max-width:900px){
+.chrono-h{display:none}
+.chrono-v{display:block}
+.tabs-bar{display:none}
+.job{scroll-margin-top:0 !important}
+.cv{position:relative;padding-left:28px;display:flex;flex-direction:column;gap:12px}
+.cv::before{content:"";position:absolute;left:5px;top:8px;bottom:30px;border-left:1px solid #CFCFCA}
+.cv-step{position:relative}
+.cv-label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#5E5E5A;padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid #DCDCD7}
+.cv-dot{position:absolute;left:-28px;top:22px;width:11px;height:11px;border-radius:50%;box-sizing:border-box}
+.cv-today{position:relative;font-family:'JetBrains Mono',monospace;font-size:12px;color:#2445D6;margin-bottom:2px}
+.cv-today .cv-dot{top:3px}
+.cv-item{display:flex;align-items:center;gap:12px;text-decoration:none;color:#121212;background:#FFFFFF;border:1px solid #DCDCD7;border-radius:8px;padding:14px 14px 14px 16px;box-shadow:0 10px 22px -14px rgba(18,18,18,0.35);transition:transform 150ms ease, box-shadow 150ms ease}
+.cv-item.main{border-color:rgba(36,69,214,0.35)}
+.cv-item>div{flex:1}
+.cv-go{flex:none;color:#8A8A85}
+.cv-item:active{transform:translateY(1px);box-shadow:0 4px 10px -8px rgba(18,18,18,0.35)}
+.cv-item:hover{opacity:1;box-shadow:0 14px 26px -14px rgba(18,18,18,0.45)}
+}
+/* Education on phones: dates above the card, no timeline rail */
+@media (max-width:760px){
+.edu-row{grid-template-columns:minmax(0,1fr) !important}
+.edu-rail{display:none}
+.edu-dates{flex-direction:row-reverse !important;justify-content:flex-end !important;gap:28px;text-align:left !important;padding-bottom:14px !important}
+.edu-card{padding:22px !important}
+.ev-date{display:none !important}
+.ev-date-in{display:block !important;margin-top:6px}
+.edu-head{flex-direction:column;align-items:flex-start !important;gap:14px !important}
+.edu-head img{height:36px !important}
+}
+/* Stack on phones: icon tiles, tap one to see its name */
+.stk-icons{display:none}
+@media (max-width:760px){
+.stk-list{display:none !important}
+.stk-icons{display:flex;flex-direction:column;gap:16px}
+.stk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.stk-chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:6px 11px;border:1px solid #DCDCD7;border-radius:999px;background:#FFFFFF;color:#3A3A37;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stk-chip[aria-pressed="true"]{background:#121212;border-color:#121212;color:#FFFFFF}
+.stk-btn[hidden]{display:none}
+.stk-label{display:none}
+.stk-grid.labeled{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stk-grid.labeled .stk-btn{width:auto;justify-content:flex-start;gap:10px;padding:0 14px}
+.stk-grid.labeled .stk-label{display:block;font-size:14px;color:#3A3A37;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-grid.labeled .stk-btn.core .stk-label{font-weight:600;color:#121212}
+.stk-grid{display:flex;flex-wrap:wrap;gap:8px}
+.stk-btn{position:relative;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border:1px solid #DCDCD7;border-radius:8px;background:#FFFFFF;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stk-btn.core{background:#F4F4F1}
+.stk-btn.core::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:#2445D6}
+.stk-btn[aria-pressed="true"]{border-color:#121212;box-shadow:0 0 0 1px #121212}
+.stk-icons{position:relative}
+.stk-tip{position:absolute;z-index:5;white-space:nowrap;padding:6px 10px;border-radius:6px;background:#121212;color:#D6D6D2;font-family:'JetBrains Mono',monospace;font-size:12px;pointer-events:none;box-shadow:0 8px 20px -8px rgba(18,18,18,0.5)}
+.stk-tip[hidden]{display:none}
+.stk-tip b{color:#FFFFFF;font-weight:500}
+.stk-tip::after{content:"";position:absolute;top:100%;left:var(--ax,50%);margin-left:-5px;border:5px solid transparent;border-top-color:#121212}
+.stk-grid.labeled .stk-btn{cursor:default}
+.stk-grid.labeled .stk-btn[aria-pressed="true"]{border-color:#DCDCD7;box-shadow:none}
+}
 @media (prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
 .lane:hover .bar{height:5px}
-.prow:hover{background:#F6F6F4}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{background:#FFFFFF;border:1px solid #DCDCD7;border-radius:8px;padding:24px 26px 24px;box-shadow:0 14px 30px -22px rgba(18,18,18,0.35);transition:box-shadow 200ms ease}
+.proj:hover{box-shadow:0 18px 36px -20px rgba(18,18,18,0.42)}
+@media (max-width:900px){.proj-grid{grid-template-columns:minmax(0,1fr);gap:14px}.proj{padding:20px}}
 .job{transition:opacity 600ms ease, transform 600ms ease, box-shadow 600ms ease}
 .job.dim{opacity:.38;transform:scale(0.97);box-shadow:0 0 0 rgba(18,18,18,0)}
 .job.on{opacity:1;transform:none;box-shadow:0 32px 64px -40px rgba(18,18,18,0.45)}
@@ -45,9 +160,12 @@ a{color:inherit}a:hover{opacity:.8}
 
 <!-- NAV -->
 <header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #ECECE9">
-<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<nav class="wrap-nav" style="max-width: 1200px; margin: 0 auto; padding: 14px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
 <a href="#about" data-text="person.name" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: -0.01em"></a>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5E5A">
+<button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+</button>
+<div id="nav-links" class="nav-links" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5E5A">
 <a href="#about" style="text-decoration: none; padding: 6px 0">About</a>
 <a href="#work" style="text-decoration: none; padding: 6px 0">Work</a>
 <a href="#projects" style="text-decoration: none; padding: 6px 0">Projects</a>
@@ -60,7 +178,7 @@ a{color:inherit}a:hover{opacity:.8}
 </header>
 
 <!-- ABOUT -->
-<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center"></section>
+<section id="about" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center"></section>
 
 <!-- STACK -->
 <section id="stack" style="border-top: 1px solid #ECECE9"></section>
@@ -69,7 +187,7 @@ a{color:inherit}a:hover{opacity:.8}
 <section id="work" style="border-top: 1px solid #ECECE9; background: #FAFAF8"></section>
 
 <!-- WORK DETAILS -->
-<section id="work-details" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 88px"></section>
+<section id="work-details" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 88px"></section>
 
 <!-- SIDE PROJECTS -->
 <section id="projects" style="border-top: 1px solid #ECECE9"></section>
@@ -78,7 +196,7 @@ a{color:inherit}a:hover{opacity:.8}
 <section id="ai" style="background: #FAFAF8; border-top: 1px solid #ECECE9; border-bottom: 1px solid #ECECE9"></section>
 
 <!-- EDUCATION -->
-<section id="education" style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 64px"></section>
+<section id="education" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 64px"></section>
 
 <!-- EVENTS -->
 <section id="events" style="background: #FAFAF8; border-top: 1px solid #ECECE9"></section>
@@ -109,11 +227,14 @@ a{color:inherit}a:hover{opacity:.8}
   function yr(s) { return s.split("-")[0]; }
   function fmt(s) { return s ? (isYM(s) ? mon(s) + " " + yr(s) : s) : "Present"; }
   // "Apr 2023 — Present" / "Jun 2024 — Oct 2024"
-  function range(a, b) { return fmt(a) + " – " + fmt(b); }
+  // one date style everywhere: "Apr 2025 → Sep 2025", "Apr 2023 → Present"
+  function range(a, b) { return fmt(a) + " → " + fmt(b); }
+  // the "→" in date ranges is drawn as a small line-arrow icon (inherits the text colour)
+  var ARROW = '<svg class="arr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="to" role="img"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  function arrows(html) { return html.replace(/ → /g, ARROW); }
   // "Jun — Oct 2024" when both in one year
-  function rangeShort(a, b) { return b && yr(a) === yr(b) ? mon(a) + " – " + fmt(b) : range(a, b); }
-  // "May–Sep 2023" / "Apr 2025–Mar 2026"
-  function rangeTight(a, b) { return b && yr(a) === yr(b) ? mon(a) + "–" + fmt(b) : fmt(a) + "–" + fmt(b); }
+  function rangeShort(a, b) { return range(a, b); }
+  function rangeTight(a, b) { return range(a, b); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -159,7 +280,7 @@ a{color:inherit}a:hover{opacity:.8}
     return '<div style="' + MONO + '; font-size: 13px; color: ' + MUTED + '; letter-spacing: 0.04em; ' + (extra || "margin-bottom: 16px") + '">' + esc(text) + "</div>";
   }
   function h2(text, margin) {
-    return '<h2 style="margin: ' + (margin || "0") + "; " + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em; line-height: 1.1">' + esc(text) + "</h2>";
+    return '<h2 class="sec-h2" style="margin: ' + (margin || "0") + "; " + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em; line-height: 1.1">' + esc(text) + "</h2>";
   }
   // framed image slot (placeholder until a path is set)
   function plate(image, placeholder, ratio, alt, pos) {
@@ -198,9 +319,9 @@ a{color:inherit}a:hover{opacity:.8}
     document.getElementById("about").innerHTML =
       '<div style="flex: 999 1 560px; min-width: 0">' +
       kicker("ROOM 01 · ABOUT", "margin-bottom: 28px") +
-      '<h1 style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(44px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.03em">' + p.headline.map(esc).join("<br>") + "</h1>" +
-      '<p style="margin: 32px 0 0; max-width: 620px; font-size: 19px; color: #3A3A37">' + esc(p.intro) + "</p>" +
-      '<div style="margin-top: 36px; display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center; ' + MONO + '; font-size: 13px; color: #3A3A37">' +
+      '<h1 class="hero-h1" style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(44px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.03em">' + p.headline.map(esc).join("<br>") + "</h1>" +
+      '<p class="hero-intro" style="margin: 32px 0 0; max-width: 620px; font-size: 19px; color: #3A3A37">' + esc(p.intro) + "</p>" +
+      '<div class="kv" style="margin-top: 36px; display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center; ' + MONO + '; font-size: 13px; color: #3A3A37">' +
       '<span style="font-size: 11px; letter-spacing: 0.06em; color: ' + MUTED + '">LOCATION</span>' +
       '<span style="display: inline-flex; align-items: center; gap: 8px">' + flag(p.locationFlag) + esc(p.location) + "</span>" +
       '<span style="font-size: 11px; letter-spacing: 0.06em; color: ' + MUTED + '">LANGUAGES</span>' +
@@ -238,13 +359,66 @@ a{color:inherit}a:hover{opacity:.8}
         '<span style="color: ' + MUTED + '">' + pad(gi + 1) + "</span></div>" +
         '<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">' + rows + "</ul></div>";
     }).join("");
+    // phone version: one combined grid of icon tiles, with filter chips (none active = show everything)
+    var chips = s.groups.map(function (g, gi) {
+      return '<button type="button" class="stk-chip" data-g="' + gi + '" aria-pressed="false">' + esc(g.label) + "</button>";
+    }).join("");
+    var tiles = [];
+    s.groups.forEach(function (g, gi) {
+      g.items.forEach(function (name) {
+        var on = core.indexOf(name) !== -1;
+        tiles.push('<button type="button" class="stk-btn' + (on ? " core" : "") + '" data-g="' + gi + '" data-name="' + esc(name) + '" aria-label="' + esc(name) + '" aria-pressed="false" title="' + esc(name) + '">' + techIcon(name, 22) + '<span class="stk-label">' + esc(name) + "</span></button>");
+      });
+    });
+    var icons = '<div class="stk-chips">' + chips + "</div>" +
+      '<div class="stk-grid">' + tiles.join("") + "</div>" +
+      '<div class="stk-tip" role="tooltip" aria-live="polite" hidden></div>';
     el.innerHTML =
-      '<div style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 72px">' +
+      '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 72px">' +
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">' +
       "<div>" + kicker("STACK") + h2(s.title) + "</div>" +
       (s.note ? '<div style="display: inline-flex; align-items: center; gap: 8px; ' + MONO + '; font-size: 13px; color: ' + MUTED + '"><span style="width: 6px; height: 6px; border-radius: 50%; background: ' + ACC + '"></span>' + esc(s.note) + "</div>" : "") +
       "</div>" +
-      '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px 24px">' + cols + "</div></div>";
+      '<div class="stk-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px 24px">' + cols + "</div>" +
+      '<div class="stk-icons"><div style="' + MONO + '; font-size: 12px; color: ' + MUTED + '; margin-top: -14px">Filter by area, tap an icon to see its name</div>' + icons + "</div></div>";
+    var tip = el.querySelector(".stk-tip"), box = el.querySelector(".stk-icons"), grid = el.querySelector(".stk-grid");
+    function each(sel, fn) { Array.prototype.forEach.call(el.querySelectorAll(sel), fn); }
+    function clearName() { each(".stk-btn", function (o) { o.setAttribute("aria-pressed", "false"); }); tip.hidden = true; }
+    // tooltip above the tapped icon, kept inside the section's width
+    function showTip(b) {
+      tip.innerHTML = "<b>" + esc(b.getAttribute("data-name")) + "</b>" + (b.classList.contains("core") ? " · every day" : "");
+      tip.hidden = false;
+      var bb = b.getBoundingClientRect(), cb = box.getBoundingClientRect();
+      var center = bb.left - cb.left + bb.width / 2;
+      var left = Math.max(0, Math.min(center - tip.offsetWidth / 2, cb.width - tip.offsetWidth));
+      tip.style.left = left + "px";
+      tip.style.top = (bb.top - cb.top - tip.offsetHeight - 8) + "px";
+      tip.style.setProperty("--ax", (center - left) + "px");
+    }
+    // tap an icon: show its name above it, tap again (or anywhere else) to hide.
+    // With a filter on, the names are already on the tiles, so tapping does nothing.
+    each(".stk-btn", function (b) {
+      b.addEventListener("click", function () {
+        if (grid.classList.contains("labeled")) return;
+        var was = b.getAttribute("aria-pressed") === "true";
+        clearName();
+        if (!was) { b.setAttribute("aria-pressed", "true"); showTip(b); }
+      });
+    });
+    document.addEventListener("click", function (ev) { if (!ev.target.closest(".stk-btn")) clearName(); });
+    window.addEventListener("resize", clearName);
+    // tap a chip: show only that area; tap it again to show everything
+    each(".stk-chip", function (c) {
+      c.addEventListener("click", function () {
+        var was = c.getAttribute("aria-pressed") === "true", g = c.getAttribute("data-g");
+        each(".stk-chip", function (o) { o.setAttribute("aria-pressed", "false"); });
+        if (!was) c.setAttribute("aria-pressed", "true");
+        each(".stk-btn", function (t) { t.hidden = !was && t.getAttribute("data-g") !== g; });
+        // with a filter on there are few tiles, so show each tool's name next to its icon
+        grid.classList.toggle("labeled", !was);
+        clearName();
+      });
+    });
   }
 
   /* ---------- WORK OVERVIEW (chronology) ---------- */
@@ -273,7 +447,7 @@ a{color:inherit}a:hover{opacity:.8}
         : "left: " + left.toFixed(3) + "%; right: 0";
       var color = main ? ACC : "#121212";
       var flip = w.end && left > 50;
-      var sub = [main && !w.end ? fmt(w.start) + " → " + fmt(w.end) : rangeTight(w.start, w.end), w.type, w.place].filter(Boolean).join(" · ");
+      var sub = [range(w.start, w.end), w.type, w.place].filter(Boolean).join(" · ");
       var pad = flip ? "padding: 0 4px 0 0" : "padding: 0 0 0 4px";
       return '<a href="#job-' + esc(w.id) + '" class="lane" style="' + LANE_A + "; " + pos + "; top: " + (12 + (level || 0) * ROW) + 'px">' +
         '<div style="position: absolute; bottom: 22px; ' + (flip ? "right: 0; text-align: right" : "left: 0") + '">' +
@@ -297,10 +471,9 @@ a{color:inherit}a:hover{opacity:.8}
 
     var eduBars = edu.map(function (e) {
       var left = pct(idx(e.start)), right = pct(idx(e.end) + 1);
-      var note = e.endNote ? " · " + e.endNote.charAt(0).toUpperCase() + e.endNote.slice(1) : "";
       return '<a href="#education" class="lane" style="' + LANE_A + "; left: " + left.toFixed(3) + "%; width: " + (right - left).toFixed(3) + '%">' +
         '<div style="' + TITLE + '; font-size: 15px">' + esc(e.timelineTitle || e.title) + "</div>" +
-        '<div style="' + SUB + '">' + esc(fmt(e.start) + " → " + fmt(e.end) + note) + "</div>" +
+        '<div style="' + SUB + '">' + esc(range(e.start, e.end)) + "</div>" +
         '<div style="position: absolute; left: 0; right: 0; bottom: 7px; border-top: 2px dashed #8A8A85"></div>' +
         '<div style="' + DOT + '#FFFFFF; border: 2px solid #121212; box-sizing: border-box"></div>' +
         '<div style="position: absolute; right: -6px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #121212"></div>' +
@@ -311,10 +484,42 @@ a{color:inherit}a:hover{opacity:.8}
     for (var y = firstYear; y <= lastYear; y++) yearCells += '<div style="padding: 0 0 14px 10px">' + y + "</div>";
     var today = ((NOW - START) / SPAN).toFixed(4);
 
-    document.getElementById("work").innerHTML =
-      '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
+    // small and medium screens: the chronology becomes a vertical list of step cards, most recent first
+    // (same order as the job cards below). Each card links to its job card, so it replaces the job tabs.
+    function endKey(w) { return w.end ? idx(w.end) : Infinity; }
+    var entries = steps.map(function (w) { return { w: w, kind: "work" }; })
+      .concat(edu.map(function (e) { return { w: e, kind: "edu" }; }))
+      .sort(function (x, y) { return endKey(y.w) - endKey(x.w) || idx(y.w.start) - idx(x.w.start); });
+    var CHEVRON = '<svg class="cv-go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    function cvStep(en) {
+      var w = en.w, main = en.kind === "work" && w.row === "main", isEdu = en.kind === "edu";
+      var dot = isEdu ? "background: #FFFFFF; border: 2px solid #121212" : "background: " + (main ? ACC : "#121212");
+      var dates = range(w.start, w.end);
+      var title = isEdu ? esc(w.timelineTitle || w.title)
+        : esc(w.role) + ' <span style="font-weight: 500; color: ' + MUTED + '">at</span> ' + esc(w.short || w.org);
+      var sub = isEdu ? (w.org || "") : [w.type, w.place].filter(Boolean).join(" · ");
+      return '<div class="cv-step"><span class="cv-dot" style="' + dot + '"></span>' +
+        '<a class="cv-item' + (main ? " main" : "") + '" href="' + (isEdu ? "#education" : "#job-" + esc(w.id)) + '">' +
+        '<div style="min-width: 0">' +
+        '<div style="' + MONO + "; font-size: 12px; color: " + (main ? ACC : MUTED) + '">' + esc(dates) + "</div>" +
+        '<div style="margin-top: 3px; ' + SG + '; font-weight: 600; font-size: 16px; line-height: 1.3">' + title + "</div>" +
+        (sub ? '<div style="margin-top: 2px; font-size: 14px; color: ' + MUTED + '">' + esc(sub) + "</div>" : "") +
+        "</div>" + CHEVRON + "</a></div>";
+    }
+    var workEntries = entries.filter(function (en) { return en.kind === "work"; });
+    var eduEntries = entries.filter(function (en) { return en.kind === "edu"; });
+    var vlist = '<div class="chrono-v">' +
+      '<div class="cv-label">Work experience</div>' +
+      '<div class="cv">' +
+      '<div class="cv-today"><span class="cv-dot" style="background: #FFFFFF; border: 2px solid ' + ACC + '"></span>TODAY</div>' +
+      workEntries.map(cvStep).join("") + "</div>" +
+      (eduEntries.length ? '<div class="cv-label" style="margin-top: 36px">Education</div><div class="cv">' + eduEntries.map(cvStep).join("") + "</div>" : "") +
+      "</div>";
+
+    document.getElementById("work").innerHTML = arrows(
+      '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
       '<div style="margin-bottom: 40px">' + kicker("ROOM 02 · WORK, " + firstYear + " → TODAY") + h2("Chronology") + "</div>" +
-      '<div style="overflow-x: auto; padding-top: 28px; margin-top: -28px">' +
+      '<div class="chrono-h" style="overflow-x: auto; padding-top: 28px; margin-top: -28px">' +
       '<div style="min-width: 920px; position: relative">' +
       '<div style="display: flex"><div style="width: 140px; flex: none"></div>' +
       '<div class="yeargrid" style="flex: 1; display: grid; grid-template-columns: repeat(' + years + ", minmax(0, 1fr)); " + MONO + "; font-size: 13px; color: #121212; font-weight: 500; " + gridVars + '">' + yearCells + "</div></div>" +
@@ -322,7 +527,7 @@ a{color:inherit}a:hover{opacity:.8}
       (edu.length ? lane("Education", eduBars, "border-top: 1px solid #DCDCD7; border-bottom: 1px solid #DCDCD7") : "") +
       '<div style="position: absolute; top: 0; bottom: 0; left: calc(140px + (100% - 140px) * ' + today + "); border-left: 1px dashed " + ACC + '; pointer-events: none"></div>' +
       '<div style="position: absolute; top: -26px; left: calc(140px + (100% - 140px) * ' + today + "); transform: translateX(-100%); padding-right: 8px; " + MONO + "; font-size: 11px; color: " + ACC + '; white-space: nowrap">TODAY ↓</div>' +
-      "</div></div></div>";
+      "</div></div>" + vlist + "</div>");
   }
 
   /* ---------- WORK DETAILS ---------- */
@@ -334,8 +539,8 @@ a{color:inherit}a:hover{opacity:.8}
   function renderDetails() {
     var n = jobs.length;
     var tabs = jobs.map(function (w, i) {
-      return '<a href="#job-' + esc(w.id) + '" class="tab" data-tab="' + i + '" style="flex: 1 0 auto; display: block; padding: 14px 16px 12px 4px; margin-bottom: -1px; text-decoration: none; color: ' + MUTED + '; border-bottom: 2px solid transparent">' +
-        '<div style="' + MONO + '; font-size: 12px">' + pad(i + 1) + " · " + esc(rangeShort(w.start, w.end)) + "</div>" +
+      return '<a href="#job-' + esc(w.id) + '" class="tab" data-tab="' + i + '" style="flex: 1 0 auto; display: block; padding: 14px 10px 12px 4px; margin-bottom: -1px; text-decoration: none; color: ' + MUTED + '; border-bottom: 2px solid transparent">' +
+        '<div style="' + MONO + '; font-size: 11px; white-space: nowrap">' + pad(i + 1) + " · " + esc(rangeShort(w.start, w.end)) + "</div>" +
         '<div style="' + SG + '; font-weight: 600; font-size: 16px; white-space: nowrap">' + esc(w.tab || w.org) + "</div></a>";
     }).join("");
 
@@ -354,7 +559,7 @@ a{color:inherit}a:hover{opacity:.8}
         "</figure>" +
         '<div style="flex: 1.3 1 420px; min-width: 0">' +
         '<div style="display: flex; justify-content: space-between; gap: 16px; ' + MONO + '; font-size: 13px"><span style="color: ' + ACC + '">' + esc(range(w.start, w.end)) + '</span><span style="color: ' + MUTED + '">' + pad(i + 1) + " / " + pad(n) + "</span></div>" +
-        '<h3 style="margin: 14px 0 4px; ' + SG + '; font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em">' + esc(w.role) + "</h3>" +
+        '<h3 class="job-h3" style="margin: 14px 0 4px; ' + SG + '; font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em">' + esc(w.role) + "</h3>" +
         '<div style="font-size: 15px; color: ' + MUTED + '">' + esc([w.org, w.place, w.type].filter(Boolean).join(" · ")) + "</div>" +
         '<p style="margin: 18px 0 0; font-size: 15px; color: #3A3A37; font-style: italic">' + esc(w.summary) + "</p>" +
         '<ul style="margin: 16px 0 0; padding-left: 18px; font-size: 15px; display: flex; flex-direction: column; gap: 6px">' + points + "</ul>" +
@@ -362,13 +567,13 @@ a{color:inherit}a:hover{opacity:.8}
         "</div></article>";
     }).join("");
 
-    document.getElementById("work-details").innerHTML =
+    document.getElementById("work-details").innerHTML = arrows(
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">' +
-      '<h2 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em">In detail</h2>' +
+      '<h2 class="sec-h2" style="margin: 0; ' + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em">In detail</h2>' +
       '<div style="' + MONO + '; font-size: 13px; color: ' + MUTED + '">Most recent first, scroll through</div></div>' +
-      '<div style="position: sticky; top: 61px; z-index: 10; margin: 0 -40px 40px; padding: 0 40px; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #DCDCD7">' +
-      '<div style="display: flex; overflow-x: auto; overflow-y: hidden">' + tabs + "</div></div>" +
-      '<div style="display: flex; flex-direction: column; gap: 48px">' + cards + "</div>";
+      '<div class="tabs-bar" style="position: sticky; top: var(--header-h, 61px); z-index: 10; margin: 0 -40px 40px; padding: 0 40px; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #DCDCD7">' +
+      '<div class="tabs-row" style="display: flex; overflow-x: auto; overflow-y: hidden">' + tabs + "</div></div>" +
+      '<div style="display: flex; flex-direction: column; gap: 48px">' + cards + "</div>");
   }
 
   // focus the card in the middle of the screen, dim the rest, underline its tab
@@ -398,7 +603,7 @@ a{color:inherit}a:hover{opacity:.8}
     var a = D.ai;
     var LBL = MONO + "; font-size: 12px; color: " + MUTED + "; letter-spacing: 0.06em; text-transform: uppercase";
     var essay = (a.essay || []).map(function (t) {
-      return '<p style="margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: #3A3A37; text-align: justify; hyphens: auto; -webkit-hyphens: auto">' + esc(t) + "</p>";
+      return '<p class="ai-p" style="margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: #3A3A37; text-align: justify; hyphens: auto; -webkit-hyphens: auto">' + esc(t) + "</p>";
     }).join("");
 
     // the loop: a horizontal stepper on wide screens (vertical on phones, see .loop in <style>).
@@ -424,11 +629,11 @@ a{color:inherit}a:hover{opacity:.8}
     }).join("");
 
     document.getElementById("ai").innerHTML =
-      '<div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 88px">' +
+      '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 88px">' +
       kicker("ROOM 04 · AI", "margin-bottom: 40px; text-align: center") +
-      '<div class="float" style="max-width: 980px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 6px; box-shadow: 0 48px 80px -48px rgba(18,18,18,0.45); padding: 48px">' +
-      '<h2 style="margin: 0 0 28px; ' + SG + '; font-weight: 600; font-size: 36px; letter-spacing: -0.02em; line-height: 1.1">' + esc(a.title) + "</h2>" +
-      (a.quote ? '<blockquote style="margin: 0 0 28px; padding-left: 20px; border-left: 3px solid ' + ACC + "; " + SG + '; font-weight: 500; font-size: 24px; line-height: 1.35; letter-spacing: -0.01em; color: #121212">' + esc(a.quote) + "</blockquote>" : "") +
+      '<div class="float ai-card" style="max-width: 980px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 6px; box-shadow: 0 48px 80px -48px rgba(18,18,18,0.45); padding: 48px">' +
+      '<h2 class="ai-h2" style="margin: 0 0 28px; ' + SG + '; font-weight: 600; font-size: 36px; letter-spacing: -0.02em; line-height: 1.1">' + esc(a.title) + "</h2>" +
+      (a.quote ? '<blockquote class="ai-quote" style="margin: 0 0 28px; padding-left: 20px; border-left: 3px solid ' + ACC + "; " + SG + '; font-weight: 500; font-size: 24px; line-height: 1.35; letter-spacing: -0.01em; color: #121212">' + esc(a.quote) + "</blockquote>" : "") +
       '<div>' + essay + "</div>" +
       '<div style="margin-top: 26px; padding-top: 32px; border-top: 1px solid #ECECE9">' +
       '<div style="' + LBL + '; margin-bottom: 22px">' + esc(a.workflowTitle) + "</div>" +
@@ -441,7 +646,7 @@ a{color:inherit}a:hover{opacity:.8}
   // title block with the institution's logo on its left, when there is one
   function eduHead(e, inner) {
     if (!e.logo) return inner;
-    return '<div style="display: flex; gap: 20px; align-items: center">' +
+    return '<div class="edu-head" style="display: flex; gap: 20px; align-items: center">' +
       '<img src="' + esc(e.logo) + '" alt="' + esc(e.org.split(" · ")[0]) + ' logo" style="height: 48px; width: auto; flex: none; display: block">' +
       '<div style="flex: 1; min-width: 0">' + inner + "</div></div>";
   }
@@ -452,7 +657,7 @@ a{color:inherit}a:hover{opacity:.8}
       var last = i === list.length - 1;
       var planned = e.status === "planned";
       var dates =
-        '<div style="display: flex; flex-direction: column; justify-content: space-between; text-align: right; ' + (last ? "" : "padding-bottom: 40px; ") + MONO + "; font-size: 12px; color: " + MUTED + '">' +
+        '<div class="edu-dates" style="display: flex; flex-direction: column; justify-content: space-between; text-align: right; ' + (last ? "" : "padding-bottom: 40px; ") + MONO + "; font-size: 12px; color: " + MUTED + '">' +
         '<div><div style="font-size: 14px; color: #121212">' + esc(fmt(e.end)) + "</div>" + esc(e.endNote || "") + "</div>" +
         '<div><div style="font-size: 14px; color: #121212">' + esc(fmt(e.start)) + "</div>started</div></div>";
       var node = planned
@@ -460,7 +665,7 @@ a{color:inherit}a:hover{opacity:.8}
         : e.featured
           ? '<div style="position: absolute; left: calc(50% - 7px); top: 4px; width: 14px; height: 14px; border-radius: 50%; background: ' + ACC + '"></div>'
           : '<div style="position: absolute; left: calc(50% - 6px); top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #121212"></div>';
-      var rail = '<div style="position: relative"><div style="position: absolute; left: 50%; top: ' + (i === 0 ? 6 : 0) + 'px; bottom: 0; border-left: 1px solid #CFCFCA"></div>' + node + "</div>";
+      var rail = '<div class="edu-rail" style="position: relative"><div style="position: absolute; left: 50%; top: ' + (i === 0 ? 6 : 0) + 'px; bottom: 0; border-left: 1px solid #CFCFCA"></div>' + node + "</div>";
 
       var body;
       if (planned) {
@@ -474,7 +679,7 @@ a{color:inherit}a:hover{opacity:.8}
           var inner = ICON_DOC + '<div><div style="font-size: 14px; font-weight: 600">' + esc(f.label) + '</div><div style="' + MONO + "; font-size: 11px; color: " + MUTED + '">' + (f.url ? "PDF · open ↗" : "[PDF, add file]") + "</div></div>";
           return fileBox(f, inner, "display: flex; gap: 12px; align-items: center; border-radius: 4px; padding: 14px; background: #FAFAF8; text-decoration: none");
         }).join("");
-        body = '<div style="border: 1px solid #DCDCD7; border-radius: 4px; padding: 32px; box-shadow: 0 24px 48px -36px rgba(18,18,18,0.35)">' +
+        body = '<div class="edu-card" style="border: 1px solid #DCDCD7; border-radius: 4px; padding: 32px; box-shadow: 0 24px 48px -36px rgba(18,18,18,0.35)">' +
           eduHead(e,
             '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline">' +
             '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 26px">' + esc(e.title) + "</h3>" +
@@ -482,7 +687,7 @@ a{color:inherit}a:hover{opacity:.8}
             '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>") +
           '<p style="margin: 14px 0 0; font-size: 15px; color: #3A3A37">' + text + "</p>" +
           (files ? '<div style="margin-top: 22px; ' + MONO + "; font-size: 12px; color: " + MUTED + '; letter-spacing: 0.04em">PINNED FILES</div>' +
-            '<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px">' + files + "</div>" : "") +
+            '<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 12px">' + files + "</div>" : "") +
           "</div>";
       } else {
         var chips = (e.files || []).map(function (f) {
@@ -496,7 +701,7 @@ a{color:inherit}a:hover{opacity:.8}
           (e.summary ? '<p style="margin: 12px 0 0; font-size: 15px; color: ' + MUTED + '">' + esc(e.summary) + "</p>" : "") +
           (chips ? '<div style="margin-top: 16px">' + chips + "</div>" : "") + "</div>";
       }
-      html += '<div style="display: grid; grid-template-columns: 132px 40px minmax(0, 1fr)">' + dates + rail +
+      html += '<div class="edu-row" style="display: grid; grid-template-columns: 132px 40px minmax(0, 1fr)">' + dates + rail +
         '<div style="' + (last ? "" : "padding-bottom: 40px") + '">' + body + "</div></div>";
     });
     document.getElementById("education").innerHTML = html;
@@ -504,32 +709,40 @@ a{color:inherit}a:hover{opacity:.8}
 
   /* ---------- SIDE PROJECTS ---------- */
   function renderProjects() {
-    var rows = D.projects.map(function (p, i) {
+    // each project: icon + title + subtitle (year, code link) in one row, then the description, then the stack
+    var items = D.projects.map(function (p) {
       var title = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" style="text-decoration: none">' + esc(p.title) + " ↗</a>" : esc(p.title);
       var pic = p.image
-        ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #ECECE9; object-fit: cover; flex: none; display: block">'
+        ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" style="width: 48px; height: 48px; border-radius: 11px; border: 1px solid #ECECE9; object-fit: cover; flex: none; display: block">'
         : p.glyph && GLYPHS[p.glyph]
-          ? '<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #DCDCD7; background: #FAFAF8; flex: none; display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + ACC + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + GLYPHS[p.glyph] + "</svg></span>"
+          ? '<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 11px; border: 1px solid #DCDCD7; background: #FAFAF8; flex: none; display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + ACC + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + GLYPHS[p.glyph] + "</svg></span>"
           : "";
-      var repo = p.repo ? '<a href="' + esc(p.repo) + '" target="_blank" rel="noopener" style="display: inline-block; margin-top: 4px; ' + MONO + "; font-size: 12px; font-weight: 400; color: " + ACC + '; text-decoration: none">Code on GitHub ↗</a>' : "";
-      return '<div class="prow" style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 18px 8px; border-bottom: 1px solid #DCDCD7; align-items: flex-start">' +
-        '<span style="width: 40px; ' + MONO + "; font-size: 13px; color: " + MUTED + '">' + pad(i + 1) + "</span>" +
-        '<span style="flex: 1 1 220px; display: flex; gap: 14px; align-items: flex-start">' + pic +
-          '<span style="' + SG + "; font-weight: 600; font-size: 22px; line-height: 1.2; padding-top: " + (pic ? 8 : 0) + "px" + (p.placeholder ? "; color: #8A8A85" : "") + '">' + title + (repo ? "<br>" + repo : "") + "</span></span>" +
-        '<span style="flex: 3 1 340px; font-size: 15px; color: ' + (p.placeholder ? MUTED : "#3A3A37") + '">' + esc(p.text) + "</span>" +
-        '<span style="flex: 1.4 1 200px; ' + MONO + "; font-size: 12px; color: " + MUTED + (Array.isArray(p.stack) ? '; display: flex; flex-wrap: wrap; gap: 6px 14px">' +
-          p.stack.map(function (n) { return '<span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap">' + techIcon(n, 14) + esc(n) + "</span>"; }).join("")
-          : '">' + esc(p.stack)) + "</span>" +
-        '<span style="width: 72px; text-align: right; ' + MONO + "; font-size: 12px" + (p.ongoing ? "; color: " + ACC : "") + '">' + esc(p.ongoing ? "Ongoing" : p.year) + "</span></div>";
+      var when = '<span style="color: ' + (p.ongoing ? ACC : MUTED) + '">' + esc(p.ongoing ? "Ongoing" : p.year) + "</span>";
+      var repo = p.repo ? '<a href="' + esc(p.repo) + '" target="_blank" rel="noopener" style="color: ' + ACC + '; text-decoration: none">Code on GitHub ↗</a>' : "";
+      var stack = Array.isArray(p.stack)
+        ? p.stack.map(function (n) { return '<span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap">' + techIcon(n, 14) + esc(n) + "</span>"; }).join("")
+        : esc(p.stack || "");
+      return '<article class="proj" style="min-width: 0">' +
+        '<div style="display: flex; gap: 14px; align-items: center">' + pic +
+        '<div style="flex: 1; min-width: 0">' +
+        '<h3 style="margin: 0; ' + SG + "; font-weight: 600; font-size: 21px; line-height: 1.2" + (p.placeholder ? "; color: #8A8A85" : "") + '">' + title + "</h3>" +
+        (repo ? '<div style="margin-top: 4px; ' + MONO + '; font-size: 12px">' + repo + "</div>" : "") +
+        "</div>" +
+        '<div style="flex: none; align-self: flex-start; padding-top: 4px; ' + MONO + '; font-size: 12px; white-space: nowrap">' + when + "</div>" +
+        "</div>" +
+        '<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.6; text-align: justify; hyphens: auto; -webkit-hyphens: auto; color: ' + (p.placeholder ? MUTED : "#3A3A37") + '">' + esc(p.text) + "</p>" +
+        (stack ? '<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; ' + MONO + "; font-size: 12px; color: " + MUTED + '">' + stack + "</div>" : "") +
+        "</article>";
     }).join("");
     document.getElementById("projects").innerHTML =
-      '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
+      '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">' +
       "<div>" + kicker("ROOM 03 · SIDE PROJECTS") + h2(D.projectsTitle) + "</div>" +
       link(D.contact.github, esc(D.contact.github.replace(/^https?:\/\//, "")) + " ↗", MONO + "; font-size: 13px; color: " + ACC + "; text-decoration: none; padding: 10px 0") +
       "</div>" +
-      '<div style="border-top: 1px solid #121212">' + rows + "</div></div>";
+      '<div class="proj-grid">' + items + "</div></div>";
   }
+
 
   /* ---------- EVENTS ---------- */
   function renderEvents() {
@@ -538,19 +751,21 @@ a{color:inherit}a:hover{opacity:.8}
     list.forEach(function (ev, i) {
       var last = i === list.length - 1;
       var photos = ev.photos || [];
-      var date = '<div style="text-align: right; ' + MONO + "; font-size: 12px; color: " + MUTED + '"><div style="font-size: 14px; color: #121212">' + esc(fmt(ev.date)) + "</div>" + esc(ev.place) + "</div>";
+      var date = '<div class="ev-date" style="text-align: right; ' + MONO + "; font-size: 12px; color: " + MUTED + '"><div style="font-size: 14px; color: #121212">' + esc(fmt(ev.date)) + "</div>" + esc(ev.place) + "</div>";
       var mark = ev.featured
         ? '<div style="position: absolute; left: calc(50% - 7px); top: 4px; width: 14px; height: 14px; transform: rotate(45deg); background: ' + ACC + '"></div>'
         : '<div style="position: absolute; left: calc(50% - 6px); top: 5px; width: 12px; height: 12px; transform: rotate(45deg); background: #121212"></div>';
-      var rail = '<div style="position: relative"><div style="position: absolute; left: 50%; top: ' + (i === 0 ? 6 : 0) + "px; " + (last ? "height: 12px" : "bottom: 0") + '; border-left: 1px solid #CFCFCA"></div>' + mark + "</div>";
+      var rail = '<div class="edu-rail" style="position: relative"><div style="position: absolute; left: 50%; top: ' + (i === 0 ? 6 : 0) + "px; " + (last ? "height: 12px" : "bottom: 0") + '; border-left: 1px solid #CFCFCA"></div>' + mark + "</div>";
       var head = '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline">' +
         '<h3 style="margin: 0; ' + SG + '; font-weight: 600; font-size: 24px">' + esc(ev.title) + "</h3>" +
-        '<span class="kind" style="' + MONO + "; font-size: 12px; color: " + (ev.featured ? ACC : MUTED) + '">' + esc(ev.kind) + "</span></div>";
+        '<span class="kind" style="' + MONO + "; font-size: 12px; color: " + (ev.featured ? ACC : MUTED) + '">' + esc(ev.kind) + "</span></div>" +
+        // small screens: the date sits inside the card, under the title
+        '<div class="ev-date-in" style="' + MONO + "; font-size: 12px; color: " + MUTED + '"><span style="color: #121212">' + esc(fmt(ev.date)) + "</span> · " + esc(ev.place) + "</div>";
       var card;
       var real = photos.filter(Boolean);
       if (ev.logo || real.length) {
-        card = '<div style="background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px">' + head +
-          '<p style="margin: 10px 0 20px; font-size: 15px; color: #3A3A37">' + esc(ev.text) + "</p>" +
+        card = '<div class="edu-card" style="background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px">' + head +
+          '<p style="margin: 10px 0 20px; font-size: 15px; color: #3A3A37; text-align: justify; hyphens: auto; -webkit-hyphens: auto">' + esc(ev.text) + "</p>" +
           (ev.logo ? '<div style="aspect-ratio: 16 / 6; max-width: 720px; border: 1px solid #DCDCD7; overflow: hidden; margin-bottom: 14px"><img src="' + esc(ev.logo) + '" alt="' + esc(ev.title) + ' logo" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block"></div>' : "") +
           (real.length
             ? '<figure style="margin: 0; max-width: 720px"><div style="border: 1px solid #DCDCD7; padding: 12px; background: #FFFFFF"><div class="ph" style="aspect-ratio: 16 / 9"><img src="' + esc(real[0]) + '" alt="' + esc(ev.photoCaption || ev.title) + '" loading="lazy"></div></div>' +
@@ -567,10 +782,10 @@ a{color:inherit}a:hover{opacity:.8}
           '<p style="margin: 10px 0 0; font-size: 15px; color: ' + (ev.placeholder ? MUTED : "#3A3A37") + '">' + esc(ev.text) + "</p></div>" +
           (photos.length ? smallPhoto(photos[0], "[Photo]", "flex: 0 1 220px; ") : "") + "</div>";
       }
-      html += '<div style="display: grid; grid-template-columns: 132px 40px minmax(0, 1fr)">' + date + rail +
+      html += '<div class="edu-row" style="display: grid; grid-template-columns: 132px 40px minmax(0, 1fr)">' + date + rail +
         '<div style="' + (last ? "" : "padding-bottom: 48px") + '">' + card + "</div></div>";
     });
-    document.getElementById("events").innerHTML = '<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 64px">' + html + "</div>";
+    document.getElementById("events").innerHTML = '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 64px">' + html + "</div>";
   }
 
   /* ---------- CONTACT ---------- */
@@ -580,9 +795,9 @@ a{color:inherit}a:hover{opacity:.8}
       return '<div><div style="' + MONO + "; font-size: 12px; color: " + MUTED + '; margin-bottom: 6px">' + label + "</div>" + value + "</div>";
     }
     document.getElementById("contact").innerHTML =
-      '<div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 40px">' +
+      '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 40px">' +
       kicker("EXIT · CONTACT", "margin-bottom: 24px") +
-      '<h2 style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(40px, 5.5vw, 72px); letter-spacing: -0.03em; line-height: 1.05">' + esc(c.heading) + "</h2>" +
+      '<h2 class="contact-h2" style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(40px, 5.5vw, 72px); letter-spacing: -0.03em; line-height: 1.05">' + esc(c.heading) + "</h2>" +
       '<a href="mailto:' + esc(c.email) + '" style="display: inline-block; margin-top: 28px; ' + SG + "; font-size: clamp(22px, 2.6vw, 32px); color: " + ACC + '; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; word-break: break-all">' + esc(c.email) + "</a>" +
       '<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-top: 1px solid #DCDCD7; padding-top: 28px; font-size: 15px">' +
       cell("LINKEDIN", link(c.linkedin, esc(c.linkedinLabel) + " ↗", "text-decoration: none")) +
@@ -598,9 +813,37 @@ a{color:inherit}a:hover{opacity:.8}
   document.title = D.site.title || document.title;
   document.querySelector('[data-text="person.name"]').textContent = D.person.name;
   Array.prototype.forEach.call(document.querySelectorAll(".accent"), function (el) { el.style.color = ACC; });
+  // small and medium screens: links jump to just below the sticky menu, whatever its height (it wraps on phones)
+  // the job tabs bar sticks right under the header, so it follows the header's real height
+  // (fonts, browser zoom and screen size all change it); on small screens links also jump to just below it
+  function fitScrollPadding() {
+    var h = document.querySelector("header").getBoundingClientRect().height;
+    document.documentElement.style.setProperty("--header-h", h + "px");
+    var small = window.matchMedia("(max-width: 900px)").matches;
+    document.documentElement.style.scrollPaddingTop = small ? (h + 12) + "px" : "";
+  }
+  window.addEventListener("resize", fitScrollPadding);
+  if (window.ResizeObserver) new ResizeObserver(fitScrollPadding).observe(document.querySelector("header"));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScrollPadding);
+
+  // small screens: the menu button opens and closes the link panel; picking a link or tapping elsewhere closes it
+  (function () {
+    var btn = document.querySelector(".nav-toggle"), links = document.getElementById("nav-links");
+    function setOpen(open) {
+      links.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); setOpen(!links.classList.contains("open")); });
+    links.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", function (ev) { if (!ev.target.closest("header")) setOpen(false); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
+    window.addEventListener("resize", function () { if (!window.matchMedia("(max-width: 760px)").matches) setOpen(false); });
+  })();
   renderAbout();
   renderStack();
   renderChronology();
+  fitScrollPadding();
   renderDetails();
   renderProjects();
   renderAI();

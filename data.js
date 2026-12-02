@@ -300,7 +300,7 @@ window.PORTFOLIO = {
       kind: "Hackathon",
       date: "Nov 2026",
       place: "Espoo, Finland",
-      text: "Built Orava with my team for S-Bank's “Personal Economic Trainer” challenge: a money-coach mascot concept. [Result / what you took away]",
+      text: "Built Orava with my team for S-Bank's “Personal Economic Trainer” challenge: a money-coach mascot concept.",
       photos: ["assets/images/hackathon-image.jpeg"],
       photoCaption: "My team",
     },
