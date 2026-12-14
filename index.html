@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mykhailo Kazymyr</title>
+<title>Mykhailo Kazymyr · Software Engineer in Munich</title>
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Mykhailo Kazymyr, Software Engineer in Munich. Java/Spring Boot, Node.js/TypeScript, SQL and React.">
+<!-- the two fonts used above the fold start downloading right away instead of after the CSS is parsed -->
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--
   Design template. Content comes from data.js; edit that file, not this one.
+  Locally this page renders itself in the browser. On deploy, `npm run build` (scripts/build.mjs) renders it
+  once into plain HTML, so search engines and AI agents get the full text without running JavaScript.
   Fonts: Inter, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1), self-hosted in assets/fonts.
 -->
 <style>
@@ -208,8 +213,9 @@ a{color:inherit}a:hover{opacity:.8}
 
 <noscript><p style="max-width: 1200px; margin: 40px auto; padding: 0 40px; font-family: Inter, sans-serif">This page needs JavaScript to show its content.</p></noscript>
 
-<!-- load data.js with a unique query so browsers never show a stale cached copy after a push -->
+<!-- data:start (local preview only; the build replaces this with the data inlined into the page) -->
 <script>document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');</script>
+<!-- data:end -->
 <script>
 (function () {
   "use strict";
@@ -293,9 +299,10 @@ a{color:inherit}a:hover{opacity:.8}
     return '<h2 class="sec-h2" style="margin: ' + (margin || "0") + "; " + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em; line-height: 1.1">' + esc(text) + "</h2>";
   }
   // framed image slot (placeholder until a path is set)
-  function plate(image, placeholder, ratio, alt, pos) {
+  // eager: for the image at the top of the page (the portrait), which should load first, not lazily
+  function plate(image, placeholder, ratio, alt, pos, eager) {
     return '<div class="ph" style="aspect-ratio: ' + ratio + '; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">' +
-      (image ? '<img src="' + esc(image) + '" alt="' + esc(alt || placeholder) + '" loading="lazy"' + (pos ? ' style="object-position: ' + esc(pos) + '"' : "") + '>'
+      (image ? '<img src="' + esc(image) + '" alt="' + esc(alt || placeholder) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + (pos ? ' style="object-position: ' + esc(pos) + '"' : "") + '>'
              : ICON_IMG + '<span style="' + MONO + '; font-size: 12px; color: ' + MUTED + '">' + esc(placeholder) + "</span>") +
       "</div>";
   }
@@ -344,7 +351,7 @@ a{color:inherit}a:hover{opacity:.8}
       "</div>" +
       '<figure style="flex: 1 1 280px; max-width: 340px; margin: 0">' +
       '<div style="border: 1px solid #DCDCD7; padding: 16px; background: #FFFFFF; box-shadow: 0 24px 48px -28px rgba(18,18,18,0.35)">' +
-      plate(p.portrait, p.portraitPlaceholder, "4 / 5", "Portrait of " + p.name, p.portraitPosition) + "</div>" +
+      plate(p.portrait, p.portraitPlaceholder, "4 / 5", "Portrait of " + p.name, p.portraitPosition, true) + "</div>" +
       '<figcaption style="margin-top: 12px; ' + MONO + '; font-size: 12px; color: ' + MUTED + '">' + esc(p.portraitCaption) + "</figcaption></figure>";
   }
 
@@ -391,6 +398,11 @@ a{color:inherit}a:hover{opacity:.8}
       "</div>" +
       '<div class="stk-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px 24px">' + cols + "</div>" +
       '<div class="stk-icons"><div style="' + MONO + '; font-size: 12px; color: ' + MUTED + '; margin-top: -14px">Filter by area, tap an icon to see its name</div>' + icons + "</div></div>";
+  }
+  // phone version of the stack: tap an icon for its name, filter chips per area
+  function bindStack() {
+    var el = document.getElementById("stack");
+    if (!el || !el.querySelector(".stk-grid")) return;
     var tip = el.querySelector(".stk-tip"), box = el.querySelector(".stk-icons"), grid = el.querySelector(".stk-grid");
     function each(sel, fn) { Array.prototype.forEach.call(el.querySelectorAll(sel), fn); }
     function clearName() { each(".stk-btn", function (o) { o.setAttribute("aria-pressed", "false"); }); tip.hidden = true; }
@@ -820,9 +832,25 @@ a{color:inherit}a:hover{opacity:.8}
   }
 
   /* ---------- boot ---------- */
-  document.title = D.site.title || document.title;
-  document.querySelector('[data-text="person.name"]').textContent = D.person.name;
-  Array.prototype.forEach.call(document.querySelectorAll(".accent"), function (el) { el.style.color = ACC; });
+  // The deployed page arrives already rendered (data-prerendered on <html>, see scripts/build.mjs): then only
+  // the interactive parts are wired up. Locally nothing is rendered yet, so draw everything first.
+  if (!document.documentElement.hasAttribute("data-prerendered")) {
+    document.title = D.site.title || document.title;
+    document.querySelector('[data-text="person.name"]').textContent = D.person.name;
+    Array.prototype.forEach.call(document.querySelectorAll(".accent"), function (el) { el.style.color = ACC; });
+    renderAbout();
+    renderStack();
+    renderChronology();
+    renderDetails();
+    renderProjects();
+    renderAI();
+    renderEducation();
+    renderEvents();
+    renderContact();
+  }
+  // the build only needs the markup; it stops here
+  if (window.__PRERENDER__) return;
+
   // small and medium screens: links jump to just below the sticky menu, whatever its height (it wraps on phones)
   // the job tabs bar sticks right under the header, so it follows the header's real height
   // (fonts, browser zoom and screen size all change it); on small screens links also jump to just below it
@@ -850,16 +878,8 @@ a{color:inherit}a:hover{opacity:.8}
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
     window.addEventListener("resize", function () { if (!window.matchMedia("(max-width: 760px)").matches) setOpen(false); });
   })();
-  renderAbout();
-  renderStack();
-  renderChronology();
   fitScrollPadding();
-  renderDetails();
-  renderProjects();
-  renderAI();
-  renderEducation();
-  renderEvents();
-  renderContact();
+  bindStack();
   watchJobs();
 })();
 </script>

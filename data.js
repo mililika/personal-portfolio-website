@@ -10,7 +10,16 @@
 */
 window.PORTFOLIO = {
   site: {
-    title: "Mykhailo Kazymyr",
+    title: "Mykhailo Kazymyr · Software Engineer in Munich", // browser tab and Google result title
+    // the short text under the title in Google results and link previews (about 150 characters)
+    description:
+      "Mykhailo Kazymyr, Software Engineer in Munich. Java/Spring Boot, Node.js/TypeScript, SQL and React. " +
+      "B.Sc. Information Systems (TUM). Open to full-time roles.",
+    url: "https://kazymyr-mykhailo.de/", // the live address, used for links in search results and previews
+    jobTitle: "Software Engineer",
+    // Cloudflare Web Analytics: paste the token from dash.cloudflare.com → Analytics & Logs → Web Analytics
+    // (the value of "token" in the snippet it shows). Empty = no analytics.
+    cloudflareAnalyticsToken: "",
     accent: "#2445D6", // try "#121212", "#C2410C" or "#0F766E"
   },
 
@@ -252,8 +261,9 @@ window.PORTFOLIO = {
     {
       title: "This portfolio",
       text:
-        "The site you're on: one static page rendered from a single data file, no framework or build step. " +
-        "Hosted on GitHub Pages on my own domain, every push to main goes live. Built with Claude Code using the loop below.",
+        "The site you're on: one static page rendered from a single data file, no framework. " +
+        "On every push to main, GitHub Actions renders it to plain HTML (readable by search engines and AI agents) " +
+        "and deploys it to GitHub Pages on my own domain. Built with Claude Code using the loop below.",
       stack: ["HTML & CSS", "JavaScript", "GitHub Pages", "Claude Code"],
       year: "Nov 2026",
       image: "assets/icons/favicon.svg",
