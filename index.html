@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mykhailo Kazymyr · Software Engineer in Munich</title>
+<title>Mykhailo Kazymyr · Software Engineer in München</title>
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Mykhailo Kazymyr, Software Engineer in Munich. Java/Spring Boot, Node.js/TypeScript, SQL and React.">
+<meta name="description" content="Mykhailo Kazymyr, Software Engineer in München. Java/Spring Boot, Node.js/TypeScript, SQL und React.">
 <!-- the two fonts used above the fold start downloading right away instead of after the CSS is parsed -->
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--
   Design template. Content comes from data.js; edit that file, not this one.
   Locally this page renders itself in the browser. On deploy, `npm run build` (scripts/build.mjs) renders it
-  once into plain HTML, so search engines and AI agents get the full text without running JavaScript.
+  once per language into plain HTML, so search engines and AI agents get the full text without running JavaScript.
+  Languages: German (main, "/") and English ("/en/"; locally "/?lang=en"). Labels are in UI below, content in data.js.
   Fonts: Inter, Space Grotesk, JetBrains Mono (SIL Open Font License 1.1), self-hosted in assets/fonts.
 -->
 <style>
@@ -25,8 +26,19 @@
 *{box-sizing:border-box}
 /* Header: links inline on wider screens, behind a menu button on small ones */
 .nav-toggle{display:none}
+.nav-links{margin-left:auto}
+/* language switcher: both languages in one frame, the current one filled */
+.lang{display:flex;flex:none;gap:2px;padding:3px;border:1px solid #DCDCD7;border-radius:8px;background:#FFFFFF;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;line-height:1}
+.lang a{display:flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 8px;border-radius:5px;color:#5E5E5A;text-decoration:none;transition:background-color 150ms ease,color 150ms ease;-webkit-tap-highlight-color:transparent}
+.lang a:hover{opacity:1;background:#F1F1EE;color:#121212}
+.lang a[aria-current]{background:#121212;color:#FFFFFF}
+.lang a:focus-visible{outline:2px solid #2445D6;outline-offset:2px}
 .ev-date-in{display:none}
-@media (max-width:760px){
+@media (max-width:980px){
+.lang{order:1;margin-left:auto}
+.lang a{min-width:40px;height:32px}
+.nav-toggle{order:2}
+.wrap-nav{gap:12px !important}
 .wrap-nav{flex-wrap:nowrap !important;position:relative}
 .nav-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:-8px;border:0;border-radius:8px;background:transparent;color:#121212;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nav-toggle:active{background:#F1F1EE}
@@ -167,17 +179,21 @@ a{color:inherit}a:hover{opacity:.8}
 <header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #ECECE9">
 <nav class="wrap-nav" style="max-width: 1200px; margin: 0 auto; padding: 14px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
 <a href="#about" data-text="person.name" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: -0.01em"></a>
-<button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+<button type="button" class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
 </button>
 <div id="nav-links" class="nav-links" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5E5A">
-<a href="#about" style="text-decoration: none; padding: 6px 0">About</a>
-<a href="#work" style="text-decoration: none; padding: 6px 0">Work</a>
-<a href="#projects" style="text-decoration: none; padding: 6px 0">Projects</a>
-<a href="#ai" style="text-decoration: none; padding: 6px 0">AI</a>
-<a href="#education" style="text-decoration: none; padding: 6px 0">Education</a>
-<a href="#events" style="text-decoration: none; padding: 6px 0">Events</a>
-<a href="#contact" class="accent" style="text-decoration: none; padding: 6px 0">Contact</a>
+<a href="#about" data-ui="nav.about" style="text-decoration: none; padding: 6px 0">Über mich</a>
+<a href="#work" data-ui="nav.work" style="text-decoration: none; padding: 6px 0">Erfahrung</a>
+<a href="#projects" data-ui="nav.projects" style="text-decoration: none; padding: 6px 0">Projekte</a>
+<a href="#ai" data-ui="nav.ai" style="text-decoration: none; padding: 6px 0">KI</a>
+<a href="#education" data-ui="nav.education" style="text-decoration: none; padding: 6px 0">Ausbildung</a>
+<a href="#events" data-ui="nav.events" style="text-decoration: none; padding: 6px 0">Events</a>
+<a href="#contact" data-ui="nav.contact" class="accent" style="text-decoration: none; padding: 6px 0">Kontakt</a>
+</div>
+<div class="lang" role="group" aria-label="Sprache">
+<a href="./" data-lang="de" lang="de" hreflang="de" aria-label="Deutsch" title="Deutsch">DE</a>
+<a href="./?lang=en" data-lang="en" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
 </div>
 </nav>
 </header>
@@ -211,7 +227,7 @@ a{color:inherit}a:hover{opacity:.8}
 
 </div>
 
-<noscript><p style="max-width: 1200px; margin: 40px auto; padding: 0 40px; font-family: Inter, sans-serif">This page needs JavaScript to show its content.</p></noscript>
+<noscript><p style="max-width: 1200px; margin: 40px auto; padding: 0 40px; font-family: Inter, sans-serif">Diese Seite benötigt JavaScript, um den Inhalt anzuzeigen. / This page needs JavaScript to show its content.</p></noscript>
 
 <!-- data:start (local preview only; the build replaces this with the data inlined into the page) -->
 <script>document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');</script>
@@ -219,24 +235,85 @@ a{color:inherit}a:hover{opacity:.8}
 <script>
 (function () {
   "use strict";
-  var D = window.PORTFOLIO;
+
+  /* ---------- language ---------- */
+  // built page: fixed by <html lang>. Local preview: German, or English with ?lang=en
+  var root = document.documentElement;
+  var LANG = root.lang === "en" ? "en" : "de";
+  if (!root.hasAttribute("data-prerendered") && !window.__PRERENDER__) {
+    LANG = /[?&]lang=en\b/.test(location.search) ? "en" : "de";
+    root.lang = LANG;
+  }
+  // the page's own labels; everything else is in data.js
+  var UI = {
+    de: {
+      nav: { about: "Über mich", work: "Erfahrung", projects: "Projekte", ai: "KI", education: "Ausbildung", events: "Events", contact: "Kontakt" },
+      months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."],
+      present: "heute", yr: " J.", yrs: " J.", mo: " Mon.", mos: " Mon.",
+      to: "bis", at: "bei",
+      switcher: "Sprache", openMenu: "Menü öffnen", closeMenu: "Menü schließen",
+      about: "RAUM 01 · ÜBER MICH", location: "STANDORT", languages: "SPRACHEN", portraitOf: "Porträt von ",
+      stack: "TECH-STACK", daily: "täglich im Einsatz", everyDay: "täglich",
+      stackHint: "Nach Bereich filtern, Icon antippen für den Namen",
+      work: "RAUM 02 · ERFAHRUNG, ", chronology: "Chronologie", workExperience: "Berufserfahrung", today: "HEUTE",
+      details: "Im Detail", detailsNote: "Neueste zuerst, einfach scrollen", plate: "Tafel ",
+      projects: "RAUM 03 · NEBENPROJEKTE", ongoing: "Laufend", code: "Code auf GitHub ↗",
+      ai: "RAUM 04 · KI", me: "ICH", both: "ICH + KI", aiTag: "KI",
+      educationKicker: "RAUM 05 · AUSBILDUNG", education: "Ausbildung", started: "Beginn", thesis: "Bachelorarbeit: ",
+      files: "ANGEHEFTETE DATEIEN", openPdf: "PDF · öffnen ↗", addPdf: "[PDF, Datei ergänzen]",
+      events: "RAUM 06 · EVENTS", photo: "Foto",
+      contact: "AUSGANG · KONTAKT", basedIn: "STANDORT",
+      stats: "Anonyme Besuchsstatistik mit Umami (EU-Server), ohne Cookies.", top: "Nach oben ↑"
+    },
+    en: {
+      nav: { about: "About", work: "Work", projects: "Projects", ai: "AI", education: "Education", events: "Events", contact: "Contact" },
+      months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      present: "Present", yr: " yr", yrs: " yrs", mo: " mo", mos: " mos",
+      to: "to", at: "at",
+      switcher: "Language", openMenu: "Open menu", closeMenu: "Close menu",
+      about: "ROOM 01 · ABOUT", location: "LOCATION", languages: "LANGUAGES", portraitOf: "Portrait of ",
+      stack: "STACK", daily: "used daily", everyDay: "every day",
+      stackHint: "Filter by area, tap an icon to see its name",
+      work: "ROOM 02 · WORK, ", chronology: "Chronology", workExperience: "Work experience", today: "TODAY",
+      details: "In detail", detailsNote: "Most recent first, scroll through", plate: "Plate ",
+      projects: "ROOM 03 · SIDE PROJECTS", ongoing: "Ongoing", code: "Code on GitHub ↗",
+      ai: "ROOM 04 · AI", me: "ME", both: "ME + AI", aiTag: "AI",
+      educationKicker: "ROOM 05 · EDUCATION", education: "Education", started: "started", thesis: "Thesis: ",
+      files: "PINNED FILES", openPdf: "PDF · open ↗", addPdf: "[PDF, add file]",
+      events: "ROOM 06 · EVENTS", photo: "Photo",
+      contact: "EXIT · CONTACT", basedIn: "BASED IN",
+      stats: "Anonymous visit statistics with Umami (EU servers), no cookies.", top: "Back to top ↑"
+    }
+  };
+  var T = UI[LANG];
+  // data.js with every { de: …, en: … } replaced by the text of the current language
+  function localize(v, path) {
+    if (Array.isArray(v)) return v.map(function (x, i) { return localize(x, path + "[" + i + "]"); });
+    if (!v || typeof v !== "object") return v;
+    var de = "de" in v, en = "en" in v;
+    if (de !== en) throw new Error("data.js: " + path + " has no " + (de ? "English (en)" : "German (de)") + " text");
+    if (de) return localize(v[LANG], path);
+    var out = {};
+    Object.keys(v).forEach(function (k) { out[k] = localize(v[k], path ? path + "." + k : k); });
+    return out;
+  }
+  var D = window.PORTFOLIO = localize(window.PORTFOLIO, "");
   var ACC = D.site.accent || "#2445D6";
   var MONO = "font-family: 'JetBrains Mono', monospace";
   var SG = "font-family: 'Space Grotesk', sans-serif";
   var MUTED = "#5E5E5A";
 
   /* ---------- helpers ---------- */
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function isYM(s) { return typeof s === "string" && /^\d{4}-\d{2}$/.test(s); }
   function idx(s) { var p = s.split("-"); return +p[0] * 12 + (+p[1] - 1); }
-  function mon(s) { return MONTHS[+s.split("-")[1] - 1]; }
+  function mon(s) { return T.months[+s.split("-")[1] - 1]; }
   function yr(s) { return s.split("-")[0]; }
-  function fmt(s) { return s ? (isYM(s) ? mon(s) + " " + yr(s) : s) : "Present"; }
+  function fmt(s) { return s ? (isYM(s) ? mon(s) + " " + yr(s) : s) : T.present; }
   // "Apr 2023 — Present" / "Jun 2024 — Oct 2024"
   // one date style everywhere: "Apr 2025 → Sep 2025", "Apr 2023 → Present"
   function range(a, b) { return fmt(a) + " → " + fmt(b); }
   // the "→" in date ranges is drawn as a small line-arrow icon (inherits the text colour)
-  var ARROW = '<svg class="arr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="to" role="img"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  var ARROW = '<svg class="arr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="' + T.to + '" role="img"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   function arrows(html) { return html.replace(/ → /g, ARROW); }
   // "Jun — Oct 2024" when both in one year
   function rangeShort(a, b) { return range(a, b); }
@@ -246,8 +323,8 @@ a{color:inherit}a:hover{opacity:.8}
     var end = b ? idx(b) : new Date().getFullYear() * 12 + new Date().getMonth();
     var m = end - idx(a) + 1, y = Math.floor(m / 12), r = m % 12;
     var parts = [];
-    if (y) parts.push(y + (y === 1 ? " yr" : " yrs"));
-    if (r) parts.push(r + (r === 1 ? " mo" : " mos"));
+    if (y) parts.push(y + (y === 1 ? T.yr : T.yrs));
+    if (r) parts.push(r + (r === 1 ? T.mo : T.mos));
     return parts.join(" ");
   }
   function rangeTight(a, b) { return range(a, b); }
@@ -266,6 +343,8 @@ a{color:inherit}a:hover{opacity:.8}
     check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',
     blocks: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
     server: '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
+    loop: '<path d="M12 12c-2-2.700-3.500-4-5.500-4a4 4 0 000 8c2 0 3.500-1.300 5.500-4s3.500-4 5.500-4a4 4 0 010 8c-2 0-3.500-1.300-5.500-4z"/>',
+    vim: '<path d="M12 2.500l9.500 9.500-9.500 9.500L2.500 12z"/><path d="M8.500 8.500l3.500 7 3.500-7"/>',
     terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
     agent: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13.5h.01M15 13.5h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/>'
   };
@@ -335,13 +414,13 @@ a{color:inherit}a:hover{opacity:.8}
     var p = D.person;
     document.getElementById("about").innerHTML =
       '<div style="flex: 999 1 560px; min-width: 0">' +
-      kicker("ROOM 01 · ABOUT", "margin-bottom: 28px") +
+      kicker(T.about, "margin-bottom: 28px") +
       '<h1 class="hero-h1" style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(44px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.03em">' + p.headline.map(esc).join("<br>") + "</h1>" +
       '<p class="hero-intro" style="margin: 32px 0 0; max-width: 620px; font-size: 19px; color: #3A3A37">' + esc(p.intro) + "</p>" +
       '<div class="kv" style="margin-top: 36px; display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; align-items: center; ' + MONO + '; font-size: 13px; color: #3A3A37">' +
-      '<span style="font-size: 11px; letter-spacing: 0.06em; color: ' + MUTED + '">LOCATION</span>' +
+      '<span style="font-size: 11px; letter-spacing: 0.06em; color: ' + MUTED + '">' + T.location + '</span>' +
       '<span style="display: inline-flex; align-items: center; gap: 8px">' + flag(p.locationFlag) + esc(p.location) + "</span>" +
-      '<span style="font-size: 11px; letter-spacing: 0.06em; color: ' + MUTED + '">LANGUAGES</span>' +
+      '<span style="font-size: 11px; letter-spacing: 0.06em; color: ' + MUTED + '">' + T.languages + '</span>' +
       '<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px">' +
       (Array.isArray(p.languages)
         ? p.languages.map(function (l) { return '<span style="display: inline-flex; align-items: center; gap: 8px">' + flag(l.flag) + esc(l.text) + "</span>"; }).join("")
@@ -351,7 +430,7 @@ a{color:inherit}a:hover{opacity:.8}
       "</div>" +
       '<figure style="flex: 1 1 280px; max-width: 340px; margin: 0">' +
       '<div style="border: 1px solid #DCDCD7; padding: 16px; background: #FFFFFF; box-shadow: 0 24px 48px -28px rgba(18,18,18,0.35)">' +
-      plate(p.portrait, p.portraitPlaceholder, "4 / 5", "Portrait of " + p.name, p.portraitPosition, true) + "</div>" +
+      plate(p.portrait, p.portraitPlaceholder, "4 / 5", T.portraitOf + p.name, p.portraitPosition, true) + "</div>" +
       '<figcaption style="margin-top: 12px; ' + MONO + '; font-size: 12px; color: ' + MUTED + '">' + esc(p.portraitCaption) + "</figcaption></figure>";
   }
 
@@ -367,7 +446,7 @@ a{color:inherit}a:hover{opacity:.8}
           (on ? "background: #F4F4F1" : "") + '">' +
           techIcon(name, 20) +
           '<span style="flex: 1; font-size: 15px; ' + (on ? "font-weight: 600; color: #121212" : "color: #3A3A37") + '">' + esc(name) + "</span>" +
-          (on ? '<span aria-label="used daily" style="width: 6px; height: 6px; border-radius: 50%; background: ' + ACC + '"></span>' : "") +
+          (on ? '<span aria-label="' + T.daily + '" style="width: 6px; height: 6px; border-radius: 50%; background: ' + ACC + '"></span>' : "") +
           "</li>";
       }).join("");
       return '<div style="min-width: 0">' +
@@ -393,11 +472,11 @@ a{color:inherit}a:hover{opacity:.8}
     el.innerHTML =
       '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 72px">' +
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">' +
-      "<div>" + kicker("STACK") + h2(s.title) + "</div>" +
+      "<div>" + kicker(T.stack) + h2(s.title) + "</div>" +
       (s.note ? '<div style="display: inline-flex; align-items: center; gap: 8px; ' + MONO + '; font-size: 13px; color: ' + MUTED + '"><span style="width: 6px; height: 6px; border-radius: 50%; background: ' + ACC + '"></span>' + esc(s.note) + "</div>" : "") +
       "</div>" +
       '<div class="stk-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px 24px">' + cols + "</div>" +
-      '<div class="stk-icons"><div style="' + MONO + '; font-size: 12px; color: ' + MUTED + '; margin-top: -14px">Filter by area, tap an icon to see its name</div>' + icons + "</div></div>";
+      '<div class="stk-icons"><div style="' + MONO + '; font-size: 12px; color: ' + MUTED + '; margin-top: -14px">' + T.stackHint + '</div>' + icons + "</div></div>";
   }
   // phone version of the stack: tap an icon for its name, filter chips per area
   function bindStack() {
@@ -408,7 +487,7 @@ a{color:inherit}a:hover{opacity:.8}
     function clearName() { each(".stk-btn", function (o) { o.setAttribute("aria-pressed", "false"); }); tip.hidden = true; }
     // tooltip above the tapped icon, kept inside the section's width
     function showTip(b) {
-      tip.innerHTML = "<b>" + esc(b.getAttribute("data-name")) + "</b>" + (b.classList.contains("core") ? " · every day" : "");
+      tip.innerHTML = "<b>" + esc(b.getAttribute("data-name")) + "</b>" + (b.classList.contains("core") ? " · " + T.everyDay : "");
       tip.hidden = false;
       var bb = b.getBoundingClientRect(), cb = box.getBoundingClientRect();
       var center = bb.left - cb.left + bb.width / 2;
@@ -473,7 +552,7 @@ a{color:inherit}a:hover{opacity:.8}
       var pad = flip ? "padding: 0 4px 0 0" : "padding: 0 0 0 4px";
       return '<a href="#job-' + esc(w.id) + '" class="lane" style="' + LANE_A + "; " + pos + "; top: " + (12 + (level || 0) * ROW) + 'px">' +
         '<div style="position: absolute; bottom: 22px; ' + (flip ? "right: 0; text-align: right" : "left: 0") + '">' +
-        '<div style="' + TITLE + "; " + pad + "; font-size: " + (main ? 16 : 15) + 'px">' + esc(w.role) + ' <span style="font-weight: 500; color: ' + MUTED + '">at</span> ' + esc(w.short || w.org) + "</div>" +
+        '<div style="' + TITLE + "; " + pad + "; font-size: " + (main ? 16 : 15) + 'px">' + esc(w.role) + ' <span style="font-weight: 500; color: ' + MUTED + '">' + esc(w.at || T.at) + '</span> ' + esc(w.short || w.org) + "</div>" +
         '<div style="' + SUB + "; " + pad + '">' + esc(sub) + "</div></div>" +
         '<div class="bar" style="position: absolute; left: 0; right: ' + (w.end ? 0 : 10) + "px; bottom: 6px; height: 3px; background: " + color + '"></div>' +
         '<div style="' + DOT + color + '"></div>' +
@@ -518,7 +597,7 @@ a{color:inherit}a:hover{opacity:.8}
       var dot = isEdu ? "background: #FFFFFF; border: 2px solid #121212" : "background: " + (main ? ACC : "#121212");
       var dates = range(w.start, w.end) + (isEdu ? "" : " · " + duration(w.start, w.end));
       var title = isEdu ? esc(w.timelineTitle || w.title)
-        : esc(w.role) + ' <span style="font-weight: 500; color: ' + MUTED + '">at</span> ' + esc(w.short || w.org);
+        : esc(w.role) + ' <span style="font-weight: 500; color: ' + MUTED + '">' + esc(w.at || T.at) + '</span> ' + esc(w.short || w.org);
       var sub = isEdu ? (w.org || "") : [w.type, w.place].filter(Boolean).join(" · ");
       return '<div class="cv-step"><span class="cv-dot" style="' + dot + '"></span>' +
         '<a class="cv-item' + (main ? " main" : "") + '" href="' + (isEdu ? "#education" : "#job-" + esc(w.id)) + '">' +
@@ -531,24 +610,24 @@ a{color:inherit}a:hover{opacity:.8}
     var workEntries = entries.filter(function (en) { return en.kind === "work"; });
     var eduEntries = entries.filter(function (en) { return en.kind === "edu"; });
     var vlist = '<div class="chrono-v">' +
-      '<div class="cv-label">Work experience</div>' +
+      '<div class="cv-label">' + T.workExperience + '</div>' +
       '<div class="cv">' +
-      '<div class="cv-today"><span class="cv-dot" style="background: #FFFFFF; border: 2px solid ' + ACC + '"></span>TODAY</div>' +
+      '<div class="cv-today"><span class="cv-dot" style="background: #FFFFFF; border: 2px solid ' + ACC + '"></span>' + T.today + '</div>' +
       workEntries.map(cvStep).join("") + "</div>" +
-      (eduEntries.length ? '<div class="cv-label" style="margin-top: 36px">Education</div><div class="cv">' + eduEntries.map(cvStep).join("") + "</div>" : "") +
+      (eduEntries.length ? '<div class="cv-label" style="margin-top: 36px">' + T.education + '</div><div class="cv">' + eduEntries.map(cvStep).join("") + "</div>" : "") +
       "</div>";
 
     document.getElementById("work").innerHTML = arrows(
       '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
-      '<div style="margin-bottom: 40px">' + kicker("ROOM 02 · WORK, " + firstYear + " → TODAY") + h2("Chronology") + "</div>" +
+      '<div style="margin-bottom: 40px">' + kicker(T.work + firstYear + " → " + T.today) + h2(T.chronology) + "</div>" +
       '<div class="chrono-h" style="overflow-x: auto; padding-top: 28px; margin-top: -28px">' +
       '<div style="min-width: 920px; position: relative">' +
       '<div style="display: flex"><div style="width: 140px; flex: none"></div>' +
       '<div class="yeargrid" style="flex: 1; display: grid; grid-template-columns: repeat(' + years + ", minmax(0, 1fr)); " + MONO + "; font-size: 13px; color: #121212; font-weight: 500; " + gridVars + '">' + yearCells + "</div></div>" +
-      lane("Work experience", steps.map(function (w, i) { return bar(w, w.row === "main", i); }).join(""), "border-top: 1px solid #DCDCD7", steps.length) +
-      (edu.length ? lane("Education", eduBars, "border-top: 1px solid #DCDCD7; border-bottom: 1px solid #DCDCD7") : "") +
+      lane(T.workExperience, steps.map(function (w, i) { return bar(w, w.row === "main", i); }).join(""), "border-top: 1px solid #DCDCD7", steps.length) +
+      (edu.length ? lane(T.education, eduBars, "border-top: 1px solid #DCDCD7; border-bottom: 1px solid #DCDCD7") : "") +
       '<div style="position: absolute; top: 0; bottom: 0; left: calc(140px + (100% - 140px) * ' + today + "); border-left: 1px dashed " + ACC + '; pointer-events: none"></div>' +
-      '<div style="position: absolute; top: -26px; left: calc(140px + (100% - 140px) * ' + today + "); transform: translateX(-100%); padding-right: 8px; " + MONO + "; font-size: 11px; color: " + ACC + '; white-space: nowrap">TODAY ↓</div>' +
+      '<div style="position: absolute; top: -26px; left: calc(140px + (100% - 140px) * ' + today + "); transform: translateX(-100%); padding-right: 8px; " + MONO + "; font-size: 11px; color: " + ACC + '; white-space: nowrap">' + T.today + ' ↓</div>' +
       "</div></div>" + vlist + "</div>");
   }
 
@@ -576,7 +655,7 @@ a{color:inherit}a:hover{opacity:.8}
         (w.logo ? logoTile(w.logo, w.org + " logo", w.logoHeight) : '<div style="' + SG + '; font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin-bottom: 18px">' + esc(w.org) + "</div>") +
         (w.image
           ? '<div style="border: 1px solid #DCDCD7; padding: 14px; background: #FFFFFF">' + plate(w.image, w.imagePlaceholder, "4 / 5", w.caption, w.imagePosition) + "</div>" +
-            '<figcaption style="margin-top: 12px; ' + MONO + '; font-size: 12px; color: ' + MUTED + '">Plate ' + pad(i + 1) + " — " + esc(w.caption) + "</figcaption>"
+            '<figcaption style="margin-top: 12px; ' + MONO + '; font-size: 12px; color: ' + MUTED + '">' + T.plate + pad(i + 1) + " — " + esc(w.caption) + "</figcaption>"
           : "") +
         "</figure>" +
         '<div style="flex: 1.3 1 420px; min-width: 0">' +
@@ -591,8 +670,8 @@ a{color:inherit}a:hover{opacity:.8}
 
     document.getElementById("work-details").innerHTML = arrows(
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">' +
-      '<h2 class="sec-h2" style="margin: 0; ' + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em">In detail</h2>' +
-      '<div style="' + MONO + '; font-size: 13px; color: ' + MUTED + '">Most recent first, scroll through</div></div>' +
+      '<h2 class="sec-h2" style="margin: 0; ' + SG + '; font-weight: 600; font-size: 44px; letter-spacing: -0.02em">' + T.details + '</h2>' +
+      '<div style="' + MONO + '; font-size: 13px; color: ' + MUTED + '">' + T.detailsNote + '</div></div>' +
       '<div class="tabs-bar" style="position: sticky; top: var(--header-h, 61px); z-index: 10; margin: 0 -40px 40px; padding: 0 40px; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #DCDCD7">' +
       '<div class="tabs-row" style="display: flex; overflow-x: auto; overflow-y: hidden">' + tabs + "</div></div>" +
       '<div style="display: flex; flex-direction: column; gap: 48px">' + cards + "</div>");
@@ -639,7 +718,7 @@ a{color:inherit}a:hover{opacity:.8}
         : "background: #FFFFFF; border: 1.5px solid #121212; color: #121212";
       var tag = '<span style="' + MONO + "; font-size: 11px; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 3px; white-space: nowrap; " +
         (me || both ? "color: " + ACC + "; background: rgba(36,69,214,0.08)" : "color: #3A3A37; background: #F1F1EE") + '">' +
-        (me ? "ME" : both ? "ME + AI" : "AI") + "</span>";
+        (me ? T.me : both ? T.both : T.aiTag) + "</span>";
       return '<div class="step">' +
         '<div class="node-row">' +
         '<div style="width: 32px; height: 32px; flex: none; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + MONO + "; font-size: 13px; " + nodeStyle + '">' + (i + 1) + "</div>" +
@@ -652,7 +731,7 @@ a{color:inherit}a:hover{opacity:.8}
 
     document.getElementById("ai").innerHTML =
       '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 88px">' +
-      kicker("ROOM 04 · AI", "margin-bottom: 40px; text-align: center") +
+      kicker(T.ai, "margin-bottom: 40px; text-align: center") +
       '<div class="float ai-card" style="max-width: 980px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 6px; box-shadow: 0 48px 80px -48px rgba(18,18,18,0.45); padding: 48px">' +
       '<h2 class="ai-h2" style="margin: 0 0 28px; ' + SG + '; font-weight: 600; font-size: 36px; letter-spacing: -0.02em; line-height: 1.1">' + esc(a.title) + "</h2>" +
       (a.quote ? '<blockquote class="ai-quote" style="margin: 0 0 28px; padding-left: 20px; border-left: 3px solid ' + ACC + "; " + SG + '; font-weight: 500; font-size: 24px; line-height: 1.35; letter-spacing: -0.01em; color: #121212">' + esc(a.quote) + "</blockquote>" : "") +
@@ -674,14 +753,14 @@ a{color:inherit}a:hover{opacity:.8}
   }
   function renderEducation() {
     var list = D.education;
-    var html = kicker("ROOM 05 · EDUCATION") + h2("Education", "0 0 40px");
+    var html = kicker(T.educationKicker) + h2(T.education, "0 0 40px");
     list.forEach(function (e, i) {
       var last = i === list.length - 1;
       var planned = e.status === "planned";
       var dates =
         '<div class="edu-dates" style="display: flex; flex-direction: column; justify-content: space-between; text-align: right; ' + (last ? "" : "padding-bottom: 40px; ") + MONO + "; font-size: 12px; color: " + MUTED + '">' +
         '<div><div style="font-size: 14px; color: #121212">' + esc(fmt(e.end)) + "</div>" + esc(e.endNote || "") + "</div>" +
-        '<div><div style="font-size: 14px; color: #121212">' + esc(fmt(e.start)) + "</div>started</div></div>";
+        '<div><div style="font-size: 14px; color: #121212">' + esc(fmt(e.start)) + "</div>" + T.started + "</div></div>";
       var node = planned
         ? '<div style="position: absolute; left: calc(50% - 6px); top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #121212; background: #FFFFFF; box-sizing: border-box"></div>'
         : e.featured
@@ -696,9 +775,9 @@ a{color:inherit}a:hover{opacity:.8}
           '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>" +
           '<p style="margin: 12px 0 0; font-size: 15px; color: ' + MUTED + '">' + esc(e.summary) + "</p></div>";
       } else if (e.featured) {
-        var text = (e.thesis ? "Thesis: <em>" + esc(e.thesis) + "</em>" + (e.thesisNote ? ", " + esc(e.thesisNote) : "") + ". " : "") + esc(e.summary || "");
+        var text = (e.thesis ? T.thesis + "<em lang=\"en\">" + esc(e.thesis) + "</em>" + (e.thesisNote ? ", " + esc(e.thesisNote) : "") + ". " : "") + esc(e.summary || "");
         var files = (e.files || []).map(function (f) {
-          var inner = ICON_DOC + '<div><div style="font-size: 14px; font-weight: 600">' + esc(f.label) + '</div><div style="' + MONO + "; font-size: 11px; color: " + MUTED + '">' + (f.url ? "PDF · open ↗" : "[PDF, add file]") + "</div></div>";
+          var inner = ICON_DOC + '<div><div style="font-size: 14px; font-weight: 600">' + esc(f.label) + '</div><div style="' + MONO + "; font-size: 11px; color: " + MUTED + '">' + (f.url ? T.openPdf : T.addPdf) + "</div></div>";
           return fileBox(f, inner, "display: flex; gap: 12px; align-items: center; border-radius: 4px; padding: 14px; background: #FAFAF8; text-decoration: none");
         }).join("");
         body = '<div class="edu-card" style="border: 1px solid #DCDCD7; border-radius: 4px; padding: 32px; box-shadow: 0 24px 48px -36px rgba(18,18,18,0.35)">' +
@@ -708,7 +787,7 @@ a{color:inherit}a:hover{opacity:.8}
             (e.tag ? '<span style="' + MONO + "; font-size: 12px; color: " + ACC + '">' + esc(e.tag) + "</span>" : "") + "</div>" +
             '<div style="margin-top: 4px; font-size: 15px; color: ' + MUTED + '">' + esc(e.org) + "</div>") +
           '<p style="margin: 14px 0 0; font-size: 15px; color: #3A3A37">' + text + "</p>" +
-          (files ? '<div style="margin-top: 22px; ' + MONO + "; font-size: 12px; color: " + MUTED + '; letter-spacing: 0.04em">PINNED FILES</div>' +
+          (files ? '<div style="margin-top: 22px; ' + MONO + "; font-size: 12px; color: " + MUTED + '; letter-spacing: 0.04em">' + T.files + '</div>' +
             '<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 12px">' + files + "</div>" : "") +
           "</div>";
       } else {
@@ -739,8 +818,8 @@ a{color:inherit}a:hover{opacity:.8}
         : p.glyph && GLYPHS[p.glyph]
           ? '<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 11px; border: 1px solid #DCDCD7; background: #FAFAF8; flex: none; display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + ACC + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + GLYPHS[p.glyph] + "</svg></span>"
           : "";
-      var when = '<span style="color: ' + (p.ongoing ? ACC : MUTED) + '">' + esc(p.ongoing ? "Ongoing" : p.year) + "</span>";
-      var repo = p.repo ? '<a href="' + esc(p.repo) + '" target="_blank" rel="noopener" style="color: ' + ACC + '; text-decoration: none">Code on GitHub ↗</a>' : "";
+      var when = '<span style="color: ' + (p.ongoing ? ACC : MUTED) + '">' + esc(p.ongoing ? T.ongoing : p.year) + "</span>";
+      var repo = p.repo ? '<a href="' + esc(p.repo) + '" target="_blank" rel="noopener" style="color: ' + ACC + '; text-decoration: none">' + T.code + '</a>' : "";
       var stack = Array.isArray(p.stack)
         ? p.stack.map(function (n) { return '<span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap">' + techIcon(n, 14) + esc(n) + "</span>"; }).join("")
         : esc(p.stack || "");
@@ -759,7 +838,7 @@ a{color:inherit}a:hover{opacity:.8}
     document.getElementById("projects").innerHTML =
       '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px">' +
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">' +
-      "<div>" + kicker("ROOM 03 · SIDE PROJECTS") + h2(D.projectsTitle) + "</div>" +
+      "<div>" + kicker(T.projects) + h2(D.projectsTitle) + "</div>" +
       link(D.contact.github, esc(D.contact.github.replace(/^https?:\/\//, "")) + " ↗", MONO + "; font-size: 13px; color: " + ACC + "; text-decoration: none; padding: 10px 0") +
       "</div>" +
       '<div class="proj-grid">' + items + "</div></div>";
@@ -769,7 +848,7 @@ a{color:inherit}a:hover{opacity:.8}
   /* ---------- EVENTS ---------- */
   function renderEvents() {
     var list = D.events;
-    var html = kicker("ROOM 06 · EVENTS") + h2(D.eventsTitle, "0 0 40px");
+    var html = kicker(T.events) + h2(D.eventsTitle, "0 0 40px");
     list.forEach(function (ev, i) {
       var last = i === list.length - 1;
       var photos = ev.photos || [];
@@ -797,12 +876,12 @@ a{color:inherit}a:hover{opacity:.8}
         card = '<div style="background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px">' + head +
           '<p style="margin: 10px 0 20px; font-size: 15px; color: #3A3A37">' + esc(ev.text) + "</p>" +
           '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 640px">' +
-          photos.map(function (src, k) { return smallPhoto(src, "[Photo " + (k + 1) + "]"); }).join("") + "</div></div>";
+          photos.map(function (src, k) { return smallPhoto(src, "[" + T.photo + " " + (k + 1) + "]"); }).join("") + "</div></div>";
       } else {
         card = '<div style="background: #FFFFFF; border: 1px solid #DCDCD7; border-radius: 4px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">' +
           '<div style="flex: 2 1 300px; min-width: 0">' + head +
           '<p style="margin: 10px 0 0; font-size: 15px; color: ' + (ev.placeholder ? MUTED : "#3A3A37") + '">' + esc(ev.text) + "</p></div>" +
-          (photos.length ? smallPhoto(photos[0], "[Photo]", "flex: 0 1 220px; ") : "") + "</div>";
+          (photos.length ? smallPhoto(photos[0], "[" + T.photo + "]", "flex: 0 1 220px; ") : "") + "</div>";
       }
       html += '<div class="edu-row" style="display: grid; grid-template-columns: 132px 40px minmax(0, 1fr)">' + date + rail +
         '<div style="' + (last ? "" : "padding-bottom: 48px") + '">' + card + "</div></div>";
@@ -818,19 +897,19 @@ a{color:inherit}a:hover{opacity:.8}
     }
     document.getElementById("contact").innerHTML =
       '<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 40px">' +
-      kicker("EXIT · CONTACT", "margin-bottom: 24px") +
+      kicker(T.contact, "margin-bottom: 24px") +
       '<h2 class="contact-h2" style="margin: 0; ' + SG + '; font-weight: 600; font-size: clamp(40px, 5.5vw, 72px); letter-spacing: -0.03em; line-height: 1.05">' + esc(c.heading) + "</h2>" +
       '<a href="mailto:' + esc(c.email) + '" style="display: inline-block; margin-top: 28px; ' + SG + "; font-size: clamp(22px, 2.6vw, 32px); color: " + ACC + '; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; word-break: break-all">' + esc(c.email) + "</a>" +
       '<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-top: 1px solid #DCDCD7; padding-top: 28px; font-size: 15px">' +
       cell("LINKEDIN", link(c.linkedin, esc(c.linkedinLabel) + " ↗", "text-decoration: none")) +
       cell("GITHUB", link(c.github, esc(c.githubLabel) + " ↗", "text-decoration: none")) +
-      cell("BASED IN", esc(c.basedIn)) +
-      cell("CV", c.cv ? '<a href="' + esc(c.cv) + '" download style="text-decoration: none">Download CV (PDF) ↓</a>' : '<span style="color: ' + MUTED + '">[Download CV (PDF)]</span>') +
+      cell(T.basedIn, esc(c.basedIn)) +
+      cell("CV", c.cv ? '<a href="' + esc(c.cv) + '" download style="text-decoration: none">' + esc(c.cvLabel) + ' ↓</a>' : '<span style="color: ' + MUTED + '">[' + esc(c.cvLabel) + ']</span>') +
       "</div>" +
       '<div style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; ' + MONO + "; font-size: 12px; color: " + MUTED + '">' +
       "<span>© " + now.getFullYear() + " " + esc(D.person.name) + "</span>" +
-      (D.site.umamiWebsiteId ? "<span>Anonymous visit statistics with Umami (EU servers), no cookies.</span>" : "") +
-      '<a href="#about" style="text-decoration: none">Back to top ↑</a></div></div>';
+      (D.site.umamiWebsiteId ? "<span>" + T.stats + "</span>" : "") +
+      '<a href="#about" style="text-decoration: none">' + T.top + '</a></div></div>';
   }
 
   /* ---------- boot ---------- */
@@ -839,6 +918,12 @@ a{color:inherit}a:hover{opacity:.8}
   if (!document.documentElement.hasAttribute("data-prerendered")) {
     document.title = D.site.title || document.title;
     document.querySelector('[data-text="person.name"]').textContent = D.person.name;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ui]"), function (el) {
+      el.textContent = T.nav[el.getAttribute("data-ui").replace("nav.", "")];
+    });
+    document.querySelector(".nav-toggle").setAttribute("aria-label", T.openMenu);
+    document.querySelector(".lang").setAttribute("aria-label", T.switcher);
+    document.querySelector('.lang [data-lang="' + LANG + '"]').setAttribute("aria-current", "true");
     Array.prototype.forEach.call(document.querySelectorAll(".accent"), function (el) { el.style.color = ACC; });
     renderAbout();
     renderStack();
@@ -872,13 +957,33 @@ a{color:inherit}a:hover{opacity:.8}
     function setOpen(open) {
       links.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      btn.setAttribute("aria-label", open ? T.closeMenu : T.openMenu);
     }
     btn.addEventListener("click", function (ev) { ev.stopPropagation(); setOpen(!links.classList.contains("open")); });
     links.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
     document.addEventListener("click", function (ev) { if (!ev.target.closest("header")) setOpen(false); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
-    window.addEventListener("resize", function () { if (!window.matchMedia("(max-width: 760px)").matches) setOpen(false); });
+    window.addEventListener("resize", function () { if (!window.matchMedia("(max-width: 980px)").matches) setOpen(false); });
+  })();
+
+  // switching language keeps your place: the link gets the section (or job card) currently on screen
+  (function () {
+    function spot() {
+      if (window.scrollY < 200) return "";
+      var line = window.innerHeight * 0.4, id = "";
+      Array.prototype.forEach.call(document.querySelectorAll("section[id], footer[id], [data-job]"), function (el) {
+        var b = el.getBoundingClientRect();
+        if (b.top <= line && b.bottom > line) id = el.id;
+      });
+      return id ? "#" + id : "";
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".lang a"), function (a) {
+      var base = a.getAttribute("href");
+      a.addEventListener("click", function (ev) {
+        if (a.hasAttribute("aria-current")) { ev.preventDefault(); return; }
+        a.setAttribute("href", base + spot());
+      });
+    });
   })();
   fitScrollPadding();
   bindStack();

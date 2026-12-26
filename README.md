@@ -1,22 +1,23 @@
 # Personal portfolio: kazymyr-mykhailo.de
 
-A one-page portfolio. You write it as one HTML file plus one data file. On every push to `main`, it is rendered to static HTML and published on GitHub Pages.
+A one-page portfolio in German (the main version) and English. You write it as one HTML file plus one data file. On every push to `main`, it is rendered to static HTML and published on GitHub Pages.
 
-- **Live site:** https://kazymyr-mykhailo.de/
+- **Live site:** https://kazymyr-mykhailo.de/ (German) and https://kazymyr-mykhailo.de/en/ (English)
 - **Repository:** https://github.com/mililika/personal-portfolio-website
 
 ## Contents
 
 1. [How it fits together](#how-it-fits-together)
 2. [Editing content](#editing-content)
-3. [Running it locally](#running-it-locally)
-4. [The build](#the-build)
-5. [Hosting and deployment](#hosting-and-deployment)
-6. [Domain and DNS](#domain-and-dns)
-7. [Search engines (SEO)](#search-engines-seo)
-8. [AI agents](#ai-agents)
-9. [Visit statistics (Umami)](#visit-statistics-umami)
-10. [Troubleshooting](#troubleshooting)
+3. [Languages](#languages)
+4. [Running it locally](#running-it-locally)
+5. [The build](#the-build)
+6. [Hosting and deployment](#hosting-and-deployment)
+7. [Domain and DNS](#domain-and-dns)
+8. [Search engines (SEO)](#search-engines-seo)
+9. [AI agents](#ai-agents)
+10. [Visit statistics (Umami)](#visit-statistics-umami)
+11. [Troubleshooting](#troubleshooting)
 
 ## How it fits together
 
@@ -52,7 +53,8 @@ GitHub Pages ──served at──▶ https://kazymyr-mykhailo.de/
 
 Almost every change happens in **`data.js`**. The comment at the top of that file explains the formats:
 
-- Dates are `"YYYY-MM"`. `end: null` means "Present".
+- Texts that differ by language are written as `{ de: "…", en: "…" }`. See [Languages](#languages).
+- Dates are `"YYYY-MM"`. `end: null` means "heute" / "Present".
 - Images go in `assets/images/`, referenced as `"assets/images/<file>"`.
 - `site` holds the page title, the description shown in search results, the live URL, the job title (used in the structured data) and the accent colour.
 - `site.umamiWebsiteId` turns visit statistics on. See [Visit statistics](#visit-statistics-umami).
@@ -60,6 +62,18 @@ Almost every change happens in **`data.js`**. The comment at the top of that fil
 You only need to edit `index.html` to change the layout or styles. If you add a new section, render it inside the `if (!…data-prerendered)` block in the boot code. Put anything interactive (listeners, toggles) after the `if (window.__PRERENDER__) return;` line, so it also runs on the prebuilt page.
 
 To publish: commit, then push to `main`. The site updates about a minute later.
+
+## Languages
+
+| | German (main) | English |
+|---|---|---|
+| Live and in `npm run preview` | `/` | `/en/` |
+| `npm run dev` | `/` | `/?lang=en` |
+
+- **Content:** in `data.js`, any text, list or file path can be `{ de: …, en: … }`. A plain value is used in both languages. If one of the two is missing, the build stops and names the entry.
+- **Fixed labels** (menu, section names, months, "TODAY"): the `UI` table in `index.html`. The labels of the generated Markdown files are in `LABELS` in `scripts/build.mjs`.
+- **Switcher:** the DE/EN control in the header. It links to the other version and keeps the section you're reading. Visitors are never redirected by browser language, so everyone lands on German first.
+- **CV:** the PDF is in English, and the German page says so. For a German PDF, set `contact.cv` to `{ de: "assets/docs/…", en: "assets/docs/…" }` and update `contact.cvLabel` and `cvPdf` in `LABELS`.
 
 ## Running it locally
 
@@ -89,12 +103,15 @@ These build `dist/` and serve it at http://localhost:5179. This is exactly what 
 
 `scripts/build.mjs` runs these steps:
 
-1. **Inline the data.** It replaces the `<!-- data:start --> … <!-- data:end -->` loader in `index.html` with the contents of `data.js`.
+Steps 1 to 5 run once per language, writing `dist/index.html` (German) and `dist/en/index.html` (English).
+
+1. **Inline the data.** It replaces the `<!-- data:start --> … <!-- data:end -->` loader in `index.html` with the contents of `data.js`, reduced to the page's language.
 2. **Prerender.** It runs the page in [jsdom](https://github.com/jsdom/jsdom) with `window.__PRERENDER__` set, so every section is written into the HTML. The build fails on any script error or empty section. The result is marked with `<html data-prerendered>`, and in the browser the page then only adds behaviour (menu, stack filter, tooltips) instead of rendering again. The `<noscript>` "needs JavaScript" notice is removed.
-3. **Head tags.** It adds the title, description, canonical URL, Open Graph and Twitter preview tags, `rel="alternate"` for `cv.md`, and JSON-LD structured data (a `ProfilePage` containing a `Person` with current employer, university, languages, skills, LinkedIn and GitHub).
+3. **Head tags.** It adds the title, description, canonical URL, `hreflang` links between the two languages, Open Graph and Twitter preview tags, `rel="alternate"` for `cv.md`, and JSON-LD structured data (a `ProfilePage` containing a `Person` with current employer, university, languages, skills, LinkedIn and GitHub).
 4. **Analytics.** If `site.umamiWebsiteId` is set, it adds the Umami script.
-5. **Copy assets.** JPG and PNG files are shrunk with [sharp](https://sharp.pixelplumbing.com/) to at most 1400 px (JPEG quality 78 mozjpeg, PNG palette). A file is only replaced if the result is smaller.
-6. **Generate files:** `cv.md`, `llms.txt`, `robots.txt`, `sitemap.xml`, `CNAME` and `.nojekyll`.
+5. **Markdown files:** `cv.md` and `llms.txt`.
+6. **Copy assets.** JPG and PNG files are shrunk with [sharp](https://sharp.pixelplumbing.com/) to at most 1400 px (JPEG quality 78 mozjpeg, PNG palette). A file is only replaced if the result is smaller.
+7. **Generate files:** `robots.txt`, `sitemap.xml`, `CNAME` and `.nojekyll`.
 
 The portrait is loaded with `fetchpriority="high"`, other images lazily, and the two main fonts are preloaded.
 
@@ -134,6 +151,7 @@ gh run list --workflow deploy.yml --limit 3
 - **What helps the ranking:** a descriptive `<title>` and description, the canonical URL, the JSON-LD `Person` (with `sameAs` links to LinkedIn and GitHub), the prerendered text, `sitemap.xml` and `robots.txt`.
 - **Messages you can ignore:** Search Console may report "Page with redirect" for the `http://` and `www.` versions. That is expected, since they redirect to the real page.
 - **To change how the site appears in Google:** edit `site.title` and `site.description` in `data.js` and push. Google picks up the change the next time it crawls the page. You can speed this up with Search Console → URL inspection → Request indexing.
+- **Two languages:** each version has its own canonical URL, and `hreflang` tags (in the page and the sitemap) tell Google which one to show to whom. German is also the `x-default`.
 - **Sitemap:** `https://kazymyr-mykhailo.de/sitemap.xml`. Submit it once in Search Console → Sitemaps.
 
 ## AI agents
@@ -144,6 +162,7 @@ The page is plain HTML after the build, so any crawler or AI agent can read it w
 |---|---|
 | `/llms.txt` | Short summary of the site with links, following the [llms.txt](https://llmstxt.org/) convention |
 | `/cv.md` | The full CV as Markdown, generated from `data.js`, so it is always in sync with the page |
+| `/en/llms.txt`, `/en/cv.md` | The same two files in English; the ones above are in German |
 | `/robots.txt` | Allows all crawlers and points to the sitemap |
 
 The page also links `cv.md` with `<link rel="alternate" type="text/markdown">`.
@@ -162,8 +181,9 @@ Visits are counted with **[Umami Cloud](https://cloud.umami.is)** (EU region). T
   ```
 
   `data-domains` stops visits on localhost from being counted. Set the ID to `""` to turn statistics off. That also removes the footer note.
-- **Privacy:** Umami sets no cookies and doesn't store IP addresses. It recognises a returning visitor through a daily-changing hash of their IP address and browser. That is why there is no cookie banner. The footer says "Anonymous visit statistics with Umami (EU servers), no cookies."
+- **Privacy:** Umami sets no cookies and doesn't store IP addresses. It recognises a returning visitor through a daily-changing hash of their IP address and browser. That is why there is no cookie banner. The footer says so in both languages.
 - **Limits:** "unique visitors" is approximate. The same person on another day or device counts again. Your own visits count too: check the site in a private window, or block `cloud.umami.is` in your own browser.
+- **Languages:** the English version shows up as its own page, `/en/`.
 - **Tracking channels:** share links with a tag, for example `https://kazymyr-mykhailo.de/?ref=cv` or `?ref=linkedin`. Umami shows the query parameter, so you can see which channel brought each visitor.
 - **Why not Cloudflare Web Analytics:** it only reports visits, not unique visitors, and no cities. Like Umami, it would have worked on GitHub Pages too, through a script tag.
 - **Legal note (not legal advice):** German law can require an Impressum and a privacy policy (Datenschutzerklärung). For a personal portfolio this is a grey area. If needed, add a small privacy page that names Umami.
@@ -174,6 +194,7 @@ Visits are counted with **[Umami Cloud](https://cloud.umami.is)** (EU region). T
 |---|---|
 | Change not live | Actions tab: did the Deploy run succeed? Pages can take a minute, and your browser may still show a cached copy, so do a hard refresh. |
 | Build fails with a script error | `npm run build` locally shows the same error. Usually it's a typo in `data.js`. |
+| Build fails with "has no English (en) text" (or German) | An entry in `data.js` has only one of `de` / `en`. The message names it. |
 | Build fails with "empty section" | A render function produced nothing. Check the related list in `data.js`. |
 | Site shows "needs JavaScript" or raw source | Pages source was switched to "Deploy from a branch". Set it back to "GitHub Actions". |
 | Custom domain lost | Check the `CNAME` file and Settings → Pages → Custom domain, and compare DNS at one.com with the table above. |
