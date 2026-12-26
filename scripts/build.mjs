@@ -128,12 +128,14 @@ ld.setAttribute("type", "application/ld+json");
 ld.textContent = JSON.stringify(jsonLd, null, 2);
 head.appendChild(ld);
 
-// Cloudflare Web Analytics: no cookies, so no consent banner needed
-if (site.cloudflareAnalyticsToken) {
+// Umami visit statistics: no cookies, so no consent banner needed. data-domains keeps
+// local previews of dist/ from being counted.
+if (site.umamiWebsiteId) {
   const s = document.createElement("script");
   s.setAttribute("defer", "");
-  s.setAttribute("src", "https://static.cloudflareinsights.com/beacon.min.js");
-  s.setAttribute("data-cf-beacon", JSON.stringify({ token: site.cloudflareAnalyticsToken }));
+  s.setAttribute("src", "https://cloud.umami.is/script.js");
+  s.setAttribute("data-website-id", site.umamiWebsiteId);
+  s.setAttribute("data-domains", new URL(site.url).hostname);
   document.body.appendChild(s);
 }
 

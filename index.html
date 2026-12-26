@@ -828,7 +828,9 @@ a{color:inherit}a:hover{opacity:.8}
       cell("CV", c.cv ? '<a href="' + esc(c.cv) + '" download style="text-decoration: none">Download CV (PDF) ↓</a>' : '<span style="color: ' + MUTED + '">[Download CV (PDF)]</span>') +
       "</div>" +
       '<div style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; ' + MONO + "; font-size: 12px; color: " + MUTED + '">' +
-      "<span>© " + now.getFullYear() + " " + esc(D.person.name) + '</span><a href="#about" style="text-decoration: none">Back to top ↑</a></div></div>';
+      "<span>© " + now.getFullYear() + " " + esc(D.person.name) + "</span>" +
+      (D.site.umamiWebsiteId ? "<span>Anonymous visit statistics with Umami (EU servers), no cookies.</span>" : "") +
+      '<a href="#about" style="text-decoration: none">Back to top ↑</a></div></div>';
   }
 
   /* ---------- boot ---------- */

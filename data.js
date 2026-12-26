@@ -17,9 +17,9 @@ window.PORTFOLIO = {
       "B.Sc. Information Systems (TUM). Open to full-time roles.",
     url: "https://kazymyr-mykhailo.de/", // the live address, used for links in search results and previews
     jobTitle: "Software Engineer",
-    // Cloudflare Web Analytics: paste the token from dash.cloudflare.com → Analytics & Logs → Web Analytics
-    // (the value of "token" in the snippet it shows). Empty = no analytics.
-    cloudflareAnalyticsToken: "",
+    // Umami visit statistics: paste the website ID from cloud.umami.is → Settings → Websites → Edit
+    // (the value of data-website-id in the tracking code). Empty = no analytics.
+    umamiWebsiteId: "9da078fb-d54f-4389-b1da-32eaa1def335",
     accent: "#2445D6", // try "#121212", "#C2410C" or "#0F766E"
   },
 
